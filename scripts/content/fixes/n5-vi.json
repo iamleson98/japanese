@@ -1,0 +1,2222 @@
+[
+ {
+  "word": "いつ",
+  "reading": "いつ",
+  "viMeaning": "khi nào / bao giờ"
+ },
+ {
+  "word": "本",
+  "reading": "ほん",
+  "viMeaning": "sách"
+ },
+ {
+  "word": "車",
+  "reading": "くるま",
+  "viMeaning": "xe hơi / ô tô"
+ },
+ {
+  "word": "わかる",
+  "reading": "わかる",
+  "viMeaning": "hiểu / biết"
+ },
+ {
+  "word": "いい",
+  "reading": "いい",
+  "viMeaning": "tốt / được"
+ },
+ {
+  "word": "四",
+  "reading": "し/よん",
+  "viMeaning": "bốn"
+ },
+ {
+  "word": "写真",
+  "reading": "しゃしん",
+  "viMeaning": "ảnh / bức ảnh"
+ },
+ {
+  "word": "音楽",
+  "reading": "おんがく",
+  "viMeaning": "âm nhạc"
+ },
+ {
+  "word": "新聞",
+  "reading": "しんぶん",
+  "viMeaning": "báo / tờ báo"
+ },
+ {
+  "word": "色",
+  "reading": "いろ",
+  "viMeaning": "màu sắc"
+ },
+ {
+  "word": "着く",
+  "reading": "つく",
+  "viMeaning": "đến / tới nơi"
+ },
+ {
+  "word": "軽い",
+  "reading": "かるい",
+  "viMeaning": "nhẹ"
+ },
+ {
+  "word": "赤い",
+  "reading": "あかい",
+  "viMeaning": "đỏ"
+ },
+ {
+  "word": "青い",
+  "reading": "あおい",
+  "viMeaning": "xanh (dương)"
+ },
+ {
+  "word": "白い",
+  "reading": "しろい",
+  "viMeaning": "trắng"
+ },
+ {
+  "word": "黒い",
+  "reading": "くろい",
+  "viMeaning": "đen"
+ },
+ {
+  "word": "暇",
+  "reading": "ひま",
+  "viMeaning": "rảnh rỗi"
+ },
+ {
+  "word": "親切",
+  "reading": "しんせつ",
+  "viMeaning": "tốt bụng / tử tế"
+ },
+ {
+  "word": "残念",
+  "reading": "ざんねん",
+  "viMeaning": "đáng tiếc"
+ },
+ {
+  "word": "全部",
+  "reading": "ぜんぶ",
+  "viMeaning": "tất cả / toàn bộ"
+ },
+ {
+  "word": "なかなか",
+  "reading": "なかなか",
+  "viMeaning": "khá / mãi mà (đi với phủ định)"
+ },
+ {
+  "word": "お疲れ様でした",
+  "reading": "おつかれさまでした",
+  "viMeaning": "Bạn đã vất vả rồi (chào sau khi làm việc)"
+ },
+ {
+  "word": "お大事に",
+  "reading": "おだいじに",
+  "viMeaning": "Giữ gìn sức khỏe nhé / Mau khỏe nhé"
+ },
+ {
+  "word": "お先に失礼します",
+  "reading": "おさきにしつれいします",
+  "viMeaning": "Xin phép về trước"
+ },
+ {
+  "word": "ごちそうさま",
+  "reading": "ごちそうさま",
+  "viMeaning": "Cảm ơn bữa ăn ngon (nói sau khi ăn)"
+ },
+ {
+  "word": "お久しぶりです",
+  "reading": "おひさしぶりです",
+  "viMeaning": "Lâu rồi không gặp"
+ },
+ {
+  "word": "行ってまいります",
+  "reading": "いってまいります",
+  "viMeaning": "Tôi đi đây ạ (khiêm nhường, nói khi rời nhà)"
+ },
+ {
+  "word": "大丈夫",
+  "reading": "だいじょうぶ",
+  "viMeaning": "ổn / không sao / an toàn"
+ },
+ {
+  "word": "本当",
+  "reading": "ほんとう",
+  "viMeaning": "sự thật / thật sự"
+ },
+ {
+  "word": "確か",
+  "reading": "たしか",
+  "viMeaning": "chắc chắn / nếu tôi nhớ không nhầm"
+ },
+ {
+  "word": "大変",
+  "reading": "たいへん",
+  "viMeaning": "vất vả / khủng khiếp / rất"
+ },
+ {
+  "word": "無理",
+  "reading": "むり",
+  "viMeaning": "không thể / quá sức / vô lý"
+ },
+ {
+  "word": "綺麗",
+  "reading": "きれい",
+  "viMeaning": "đẹp / sạch sẽ"
+ },
+ {
+  "word": "危険",
+  "reading": "きけん",
+  "viMeaning": "nguy hiểm"
+ },
+ {
+  "word": "急",
+  "reading": "きゅう",
+  "viMeaning": "đột ngột / gấp"
+ },
+ {
+  "word": "安全",
+  "reading": "あんぜん",
+  "viMeaning": "an toàn"
+ },
+ {
+  "word": "勿論",
+  "reading": "もちろん",
+  "viMeaning": "tất nhiên / dĩ nhiên"
+ },
+ {
+  "word": "一緒",
+  "reading": "いっしょ",
+  "viMeaning": "cùng nhau"
+ },
+ {
+  "word": "色々",
+  "reading": "いろいろ",
+  "viMeaning": "đủ loại / nhiều thứ khác nhau"
+ },
+ {
+  "word": "たぶん",
+  "reading": "たぶん",
+  "viMeaning": "có lẽ / chắc là"
+ },
+ {
+  "word": "やっぱり",
+  "reading": "やっぱり",
+  "viMeaning": "quả nhiên / rốt cuộc thì"
+ },
+ {
+  "word": "絶対",
+  "reading": "ぜったい",
+  "viMeaning": "tuyệt đối / nhất định"
+ },
+ {
+  "word": "そう",
+  "reading": "そう",
+  "viMeaning": "đúng vậy / vâng"
+ },
+ {
+  "word": "そうじゃない",
+  "reading": "そうじゃない",
+  "viMeaning": "không phải vậy"
+ },
+ {
+  "word": "おじ",
+  "reading": "おじ",
+  "viMeaning": "chú / bác / cậu (anh em của bố mẹ)"
+ },
+ {
+  "word": "おば",
+  "reading": "おば",
+  "viMeaning": "cô / dì / bác gái"
+ },
+ {
+  "word": "兄弟",
+  "reading": "きょうだい",
+  "viMeaning": "anh chị em / anh em"
+ },
+ {
+  "word": "祖父",
+  "reading": "そふ",
+  "viMeaning": "ông (của mình)"
+ },
+ {
+  "word": "祖母",
+  "reading": "そぼ",
+  "viMeaning": "bà (của mình)"
+ },
+ {
+  "word": "親子",
+  "reading": "おやこ",
+  "viMeaning": "bố mẹ và con"
+ },
+ {
+  "word": "一人っ子",
+  "reading": "ひとりっこ",
+  "viMeaning": "con một"
+ },
+ {
+  "word": "結婚する",
+  "reading": "けっこんする",
+  "viMeaning": "kết hôn / cưới"
+ },
+ {
+  "word": "結婚式",
+  "reading": "けっこんしき",
+  "viMeaning": "lễ cưới"
+ },
+ {
+  "word": "お嫁さん",
+  "reading": "およめさん",
+  "viMeaning": "cô dâu / con dâu"
+ },
+ {
+  "word": "頭",
+  "reading": "あたま",
+  "viMeaning": "đầu / trí óc"
+ },
+ {
+  "word": "顔",
+  "reading": "かお",
+  "viMeaning": "mặt"
+ },
+ {
+  "word": "耳",
+  "reading": "みみ",
+  "viMeaning": "tai"
+ },
+ {
+  "word": "歯",
+  "reading": "は",
+  "viMeaning": "răng"
+ },
+ {
+  "word": "舌",
+  "reading": "した",
+  "viMeaning": "lưỡi"
+ },
+ {
+  "word": "首",
+  "reading": "くび",
+  "viMeaning": "cổ"
+ },
+ {
+  "word": "肩",
+  "reading": "かた",
+  "viMeaning": "vai"
+ },
+ {
+  "word": "背中",
+  "reading": "せなか",
+  "viMeaning": "lưng"
+ },
+ {
+  "word": "お腹",
+  "reading": "おなか",
+  "viMeaning": "bụng"
+ },
+ {
+  "word": "腰",
+  "reading": "こし",
+  "viMeaning": "eo / thắt lưng"
+ },
+ {
+  "word": "腕",
+  "reading": "うで",
+  "viMeaning": "cánh tay"
+ },
+ {
+  "word": "指",
+  "reading": "ゆび",
+  "viMeaning": "ngón tay / ngón chân"
+ },
+ {
+  "word": "髪",
+  "reading": "かみ",
+  "viMeaning": "tóc"
+ },
+ {
+  "word": "肌",
+  "reading": "はだ",
+  "viMeaning": "da"
+ },
+ {
+  "word": "骨",
+  "reading": "ほね",
+  "viMeaning": "xương"
+ },
+ {
+  "word": "血",
+  "reading": "ち",
+  "viMeaning": "máu"
+ },
+ {
+  "word": "体",
+  "reading": "からだ",
+  "viMeaning": "cơ thể"
+ },
+ {
+  "word": "喉",
+  "reading": "のど",
+  "viMeaning": "cổ họng"
+ },
+ {
+  "word": "膝",
+  "reading": "ひざ",
+  "viMeaning": "đầu gối"
+ },
+ {
+  "word": "体を壊す",
+  "reading": "からだをこわす",
+  "viMeaning": "hỏng sức khỏe / làm hại cơ thể"
+ },
+ {
+  "word": "熱がある",
+  "reading": "ねつがある",
+  "viMeaning": "bị sốt"
+ },
+ {
+  "word": "薬",
+  "reading": "くすり",
+  "viMeaning": "thuốc"
+ },
+ {
+  "word": "病気",
+  "reading": "びょうき",
+  "viMeaning": "bệnh"
+ },
+ {
+  "word": "風邪",
+  "reading": "かぜ",
+  "viMeaning": "cảm lạnh / cảm cúm"
+ },
+ {
+  "word": "怪我",
+  "reading": "けが",
+  "viMeaning": "vết thương / bị thương"
+ },
+ {
+  "word": "治る",
+  "reading": "なおる",
+  "viMeaning": "khỏi (bệnh)"
+ },
+ {
+  "word": "治す",
+  "reading": "なおす",
+  "viMeaning": "chữa trị / sửa chữa"
+ },
+ {
+  "word": "疲れる",
+  "reading": "つかれる",
+  "viMeaning": "mệt"
+ },
+ {
+  "word": "眠い",
+  "reading": "ねむい",
+  "viMeaning": "buồn ngủ"
+ },
+ {
+  "word": "眠る",
+  "reading": "ねむる",
+  "viMeaning": "ngủ"
+ },
+ {
+  "word": "患者",
+  "reading": "かんじゃ",
+  "viMeaning": "bệnh nhân"
+ },
+ {
+  "word": "診察",
+  "reading": "しんさつ",
+  "viMeaning": "khám bệnh"
+ },
+ {
+  "word": "呼吸",
+  "reading": "こきゅう",
+  "viMeaning": "hô hấp / hơi thở"
+ },
+ {
+  "word": "手術",
+  "reading": "しゅじゅつ",
+  "viMeaning": "phẫu thuật"
+ },
+ {
+  "word": "安静",
+  "reading": "あんぜい",
+  "viMeaning": "nghỉ ngơi / tĩnh dưỡng (y tế)"
+ },
+ {
+  "word": "風呂",
+  "reading": "ふろ",
+  "viMeaning": "bồn tắm / việc tắm"
+ },
+ {
+  "word": "壁",
+  "reading": "かべ",
+  "viMeaning": "tường"
+ },
+ {
+  "word": "屋根",
+  "reading": "やね",
+  "viMeaning": "mái nhà"
+ },
+ {
+  "word": "はさみ",
+  "reading": "はさみ",
+  "viMeaning": "cái kéo"
+ },
+ {
+  "word": "家具",
+  "reading": "かぐ",
+  "viMeaning": "đồ nội thất"
+ },
+ {
+  "word": "冷蔵庫",
+  "reading": "れいぞうこ",
+  "viMeaning": "tủ lạnh"
+ },
+ {
+  "word": "洗濯",
+  "reading": "せんたく",
+  "viMeaning": "giặt giũ"
+ },
+ {
+  "word": "掃除",
+  "reading": "そうじ",
+  "viMeaning": "dọn dẹp / quét dọn"
+ },
+ {
+  "word": "風呂場",
+  "reading": "ふろば",
+  "viMeaning": "phòng tắm"
+ },
+ {
+  "word": "寝坊",
+  "reading": "ねぼう",
+  "viMeaning": "ngủ dậy muộn / ngủ quên"
+ },
+ {
+  "word": "布団",
+  "reading": "ふとん",
+  "viMeaning": "chăn đệm / futon"
+ },
+ {
+  "word": "棚",
+  "reading": "たな",
+  "viMeaning": "kệ / giá"
+ },
+ {
+  "word": "戸",
+  "reading": "と",
+  "viMeaning": "cửa (cửa mở hoặc cửa trượt)"
+ },
+ {
+  "word": "鉛筆",
+  "reading": "えんぴつ",
+  "viMeaning": "bút chì"
+ },
+ {
+  "word": "消しゴム",
+  "reading": "けしゴム",
+  "viMeaning": "cục tẩy / cục gôm"
+ },
+ {
+  "word": "ノート",
+  "reading": "ノート",
+  "viMeaning": "vở / sổ tay"
+ },
+ {
+  "word": "大学",
+  "reading": "だいがく",
+  "viMeaning": "đại học"
+ },
+ {
+  "word": "高校",
+  "reading": "こうこう",
+  "viMeaning": "trường cấp ba"
+ },
+ {
+  "word": "教室",
+  "reading": "きょうしつ",
+  "viMeaning": "lớp học / phòng học"
+ },
+ {
+  "word": "授業",
+  "reading": "じゅぎょう",
+  "viMeaning": "tiết học / giờ học"
+ },
+ {
+  "word": "宿題",
+  "reading": "しゅくだい",
+  "viMeaning": "bài tập về nhà"
+ },
+ {
+  "word": "問題",
+  "reading": "もんだい",
+  "viMeaning": "vấn đề / câu hỏi / bài toán"
+ },
+ {
+  "word": "単語",
+  "reading": "たんご",
+  "viMeaning": "từ vựng / từ"
+ },
+ {
+  "word": "文法",
+  "reading": "ぶんぽう",
+  "viMeaning": "ngữ pháp"
+ },
+ {
+  "word": "教科書",
+  "reading": "きょうかしょ",
+  "viMeaning": "sách giáo khoa"
+ },
+ {
+  "word": "答える",
+  "reading": "こたえる",
+  "viMeaning": "trả lời"
+ },
+ {
+  "word": "練習",
+  "reading": "れんしゅう",
+  "viMeaning": "luyện tập"
+ },
+ {
+  "word": "卒業",
+  "reading": "そつぎょう",
+  "viMeaning": "tốt nghiệp"
+ },
+ {
+  "word": "入学",
+  "reading": "にゅうがく",
+  "viMeaning": "nhập học"
+ },
+ {
+  "word": "同級生",
+  "reading": "どうきゅうせい",
+  "viMeaning": "bạn cùng lớp"
+ },
+ {
+  "word": "勉強",
+  "reading": "べんきょう",
+  "viMeaning": "học / việc học"
+ },
+ {
+  "word": "実験",
+  "reading": "じっけん",
+  "viMeaning": "thí nghiệm"
+ },
+ {
+  "word": "図工",
+  "reading": "ずこう",
+  "viMeaning": "môn thủ công mỹ thuật (môn học)"
+ },
+ {
+  "word": "体育",
+  "reading": "たいいく",
+  "viMeaning": "thể dục"
+ },
+ {
+  "word": "校外学習",
+  "reading": "こうがいがくしゅう",
+  "viMeaning": "học ngoại khóa / chuyến tham quan học tập"
+ },
+ {
+  "word": "黒板",
+  "reading": "こくばん",
+  "viMeaning": "bảng đen"
+ },
+ {
+  "word": "チョーク",
+  "reading": "チョーク",
+  "viMeaning": "phấn"
+ },
+ {
+  "word": "服",
+  "reading": "ふく",
+  "viMeaning": "quần áo"
+ },
+ {
+  "word": "帽子",
+  "reading": "ぼうし",
+  "viMeaning": "mũ"
+ },
+ {
+  "word": "眼鏡",
+  "reading": "めがね",
+  "viMeaning": "kính mắt"
+ },
+ {
+  "word": "財布",
+  "reading": "さいふ",
+  "viMeaning": "ví"
+ },
+ {
+  "word": "切手",
+  "reading": "きって",
+  "viMeaning": "tem"
+ },
+ {
+  "word": "医者",
+  "reading": "いしゃ",
+  "viMeaning": "bác sĩ"
+ },
+ {
+  "word": "看護師",
+  "reading": "かんごし",
+  "viMeaning": "y tá"
+ },
+ {
+  "word": "公務員",
+  "reading": "こうむいん",
+  "viMeaning": "công chức / viên chức nhà nước"
+ },
+ {
+  "word": "警察官",
+  "reading": "けいさつかん",
+  "viMeaning": "cảnh sát"
+ },
+ {
+  "word": "運転手",
+  "reading": "うんてんしゅ",
+  "viMeaning": "tài xế"
+ },
+ {
+  "word": "料理人",
+  "reading": "りょうりにん",
+  "viMeaning": "đầu bếp"
+ },
+ {
+  "word": "歌手",
+  "reading": "かしゅ",
+  "viMeaning": "ca sĩ"
+ },
+ {
+  "word": "俳優",
+  "reading": "はいゆう",
+  "viMeaning": "diễn viên"
+ },
+ {
+  "word": "画家",
+  "reading": "がか",
+  "viMeaning": "họa sĩ"
+ },
+ {
+  "word": "作家",
+  "reading": "さっか",
+  "viMeaning": "nhà văn"
+ },
+ {
+  "word": "店員",
+  "reading": "てんいん",
+  "viMeaning": "nhân viên cửa hàng"
+ },
+ {
+  "word": "部長",
+  "reading": "ぶちょう",
+  "viMeaning": "trưởng phòng"
+ },
+ {
+  "word": "社員",
+  "reading": "しゃいん",
+  "viMeaning": "nhân viên công ty"
+ },
+ {
+  "word": "職場",
+  "reading": "しょくば",
+  "viMeaning": "nơi làm việc"
+ },
+ {
+  "word": "アルバイト",
+  "reading": "アルバイト",
+  "viMeaning": "việc làm thêm"
+ },
+ {
+  "word": "残業",
+  "reading": "ざんぎょう",
+  "viMeaning": "làm thêm giờ"
+ },
+ {
+  "word": "出張",
+  "reading": "しゅっちょう",
+  "viMeaning": "đi công tác"
+ },
+ {
+  "word": "会議",
+  "reading": "かいぎ",
+  "viMeaning": "cuộc họp"
+ },
+ {
+  "word": "面接",
+  "reading": "めんせつ",
+  "viMeaning": "phỏng vấn"
+ },
+ {
+  "word": "声優",
+  "reading": "せいゆう",
+  "viMeaning": "diễn viên lồng tiếng"
+ },
+ {
+  "word": "男の人",
+  "reading": "おとこのひと",
+  "viMeaning": "người đàn ông"
+ },
+ {
+  "word": "女の人",
+  "reading": "おんなのひと",
+  "viMeaning": "người phụ nữ"
+ },
+ {
+  "word": "誰か",
+  "reading": "だれか",
+  "viMeaning": "ai đó"
+ },
+ {
+  "word": "誰も",
+  "reading": "だれも",
+  "viMeaning": "không ai (đi với phủ định) / ai cũng"
+ },
+ {
+  "word": "みんな",
+  "reading": "みんな",
+  "viMeaning": "mọi người / tất cả"
+ },
+ {
+  "word": "近所の人",
+  "reading": "きんじょのひと",
+  "viMeaning": "hàng xóm"
+ },
+ {
+  "word": "お客様",
+  "reading": "おきゃくさま",
+  "viMeaning": "khách hàng / quý khách (lịch sự)"
+ },
+ {
+  "word": "旅行者",
+  "reading": "りょこうしゃ",
+  "viMeaning": "du khách / người đi du lịch"
+ },
+ {
+  "word": "選手",
+  "reading": "せんしゅ",
+  "viMeaning": "vận động viên / cầu thủ"
+ },
+ {
+  "word": "外国の人",
+  "reading": "がいこくのひと",
+  "viMeaning": "người nước ngoài"
+ },
+ {
+  "word": "有名な人",
+  "reading": "ゆうめいなひと",
+  "viMeaning": "người nổi tiếng"
+ },
+ {
+  "word": "仲間",
+  "reading": "なかま",
+  "viMeaning": "đồng đội / bạn bè / người cùng nhóm"
+ },
+ {
+  "word": "知り合い",
+  "reading": "しりあい",
+  "viMeaning": "người quen"
+ },
+ {
+  "word": "両方",
+  "reading": "りょうほう",
+  "viMeaning": "cả hai"
+ },
+ {
+  "word": "半分",
+  "reading": "はんぶん",
+  "viMeaning": "một nửa"
+ },
+ {
+  "word": "ほとんど",
+  "reading": "ほとんど",
+  "viMeaning": "hầu hết / hầu như không (đi với phủ định)"
+ },
+ {
+  "word": "ちょうど",
+  "reading": "ちょうど",
+  "viMeaning": "vừa đúng / đúng lúc / vừa mới"
+ },
+ {
+  "word": "〜目",
+  "reading": "〜め",
+  "viMeaning": "thứ ~ (hậu tố chỉ thứ tự)"
+ },
+ {
+  "word": "〜ごと",
+  "reading": "〜ごと",
+  "viMeaning": "mỗi ~ / cứ mỗi ~"
+ },
+ {
+  "word": "一人で",
+  "reading": "ひとりで",
+  "viMeaning": "một mình"
+ },
+ {
+  "word": "二人で",
+  "reading": "ふたりで",
+  "viMeaning": "hai người cùng nhau"
+ },
+ {
+  "word": "一度に",
+  "reading": "いちどに",
+  "viMeaning": "cùng một lúc"
+ },
+ {
+  "word": "二度",
+  "reading": "にど",
+  "viMeaning": "hai lần"
+ },
+ {
+  "word": "倍",
+  "reading": "ばい",
+  "viMeaning": "gấp đôi / gấp ~ lần (đếm số lần gấp)"
+ },
+ {
+  "word": "それぞれ",
+  "reading": "それぞれ",
+  "viMeaning": "mỗi người / mỗi cái / lần lượt"
+ },
+ {
+  "word": "あと",
+  "reading": "あと",
+  "viMeaning": "phần còn lại"
+ },
+ {
+  "word": "すぎ",
+  "reading": "すぎ",
+  "viMeaning": "quá mức / quá nhiều (như 食べすぎ: ăn quá nhiều)"
+ },
+ {
+  "word": "足りる",
+  "reading": "たりる",
+  "viMeaning": "đủ"
+ },
+ {
+  "word": "増える",
+  "reading": "ふえる",
+  "viMeaning": "tăng / tăng lên"
+ },
+ {
+  "word": "減る",
+  "reading": "へる",
+  "viMeaning": "giảm / ít đi"
+ },
+ {
+  "word": "全部で",
+  "reading": "ぜんぶで",
+  "viMeaning": "tổng cộng / tất cả"
+ },
+ {
+  "word": "料理",
+  "reading": "りょうり",
+  "viMeaning": "nấu ăn / món ăn / ẩm thực"
+ },
+ {
+  "word": "味",
+  "reading": "あじ",
+  "viMeaning": "vị / hương vị"
+ },
+ {
+  "word": "たまねぎ",
+  "reading": "たまねぎ",
+  "viMeaning": "hành tây"
+ },
+ {
+  "word": "お皿",
+  "reading": "おさら",
+  "viMeaning": "đĩa"
+ },
+ {
+  "word": "お箸",
+  "reading": "おはし",
+  "viMeaning": "đũa"
+ },
+ {
+  "word": "スプーン",
+  "reading": "スプーン",
+  "viMeaning": "thìa / muỗng"
+ },
+ {
+  "word": "フォーク",
+  "reading": "フォーク",
+  "viMeaning": "nĩa"
+ },
+ {
+  "word": "コップ",
+  "reading": "コップ",
+  "viMeaning": "cốc / ly"
+ },
+ {
+  "word": "缶",
+  "reading": "かん",
+  "viMeaning": "lon / hộp thiếc"
+ },
+ {
+  "word": "メニュー",
+  "reading": "メニュー",
+  "viMeaning": "thực đơn"
+ },
+ {
+  "word": "お菓子",
+  "reading": "おかし",
+  "viMeaning": "bánh kẹo"
+ },
+ {
+  "word": "おやつ",
+  "reading": "おやつ",
+  "viMeaning": "đồ ăn vặt / bữa phụ buổi chiều"
+ },
+ {
+  "word": "焼く",
+  "reading": "やく",
+  "viMeaning": "nướng"
+ },
+ {
+  "word": "煮る",
+  "reading": "にる",
+  "viMeaning": "nấu / hầm / luộc"
+ },
+ {
+  "word": "計画",
+  "reading": "けいかく",
+  "viMeaning": "kế hoạch"
+ },
+ {
+  "word": "冷ます",
+  "reading": "さます",
+  "viMeaning": "làm nguội"
+ },
+ {
+  "word": "温める",
+  "reading": "あたためる",
+  "viMeaning": "làm ấm / hâm nóng"
+ },
+ {
+  "word": "美味しそう",
+  "reading": "おいしそう",
+  "viMeaning": "trông ngon quá"
+ },
+ {
+  "word": "美術館",
+  "reading": "びじゅつかん",
+  "viMeaning": "bảo tàng mỹ thuật"
+ },
+ {
+  "word": "プール",
+  "reading": "プール",
+  "viMeaning": "hồ bơi"
+ },
+ {
+  "word": "お寺",
+  "reading": "おてら",
+  "viMeaning": "chùa"
+ },
+ {
+  "word": "神社",
+  "reading": "じんじゃ",
+  "viMeaning": "đền thần đạo (Shinto)"
+ },
+ {
+  "word": "市役所",
+  "reading": "しやくしょ",
+  "viMeaning": "tòa thị chính / ủy ban thành phố"
+ },
+ {
+  "word": "薬局",
+  "reading": "やっきょく",
+  "viMeaning": "hiệu thuốc / nhà thuốc"
+ },
+ {
+  "word": "地下",
+  "reading": "ちか",
+  "viMeaning": "tầng hầm / dưới lòng đất"
+ },
+ {
+  "word": "階段",
+  "reading": "かいだん",
+  "viMeaning": "cầu thang"
+ },
+ {
+  "word": "売り場",
+  "reading": "うりば",
+  "viMeaning": "quầy bán hàng / khu bán hàng"
+ },
+ {
+  "word": "駐車場",
+  "reading": "ちゅうしゃじょう",
+  "viMeaning": "bãi đỗ xe"
+ },
+ {
+  "word": "温泉",
+  "reading": "おんせん",
+  "viMeaning": "suối nước nóng / onsen"
+ },
+ {
+  "word": "動物園",
+  "reading": "どうぶつえん",
+  "viMeaning": "sở thú"
+ },
+ {
+  "word": "バス",
+  "reading": "バス",
+  "viMeaning": "xe buýt"
+ },
+ {
+  "word": "タクシー",
+  "reading": "タクシー",
+  "viMeaning": "taxi"
+ },
+ {
+  "word": "自転車",
+  "reading": "じてんしゃ",
+  "viMeaning": "xe đạp"
+ },
+ {
+  "word": "飛行機",
+  "reading": "ひこうき",
+  "viMeaning": "máy bay"
+ },
+ {
+  "word": "船",
+  "reading": "ふね",
+  "viMeaning": "thuyền / tàu thủy"
+ },
+ {
+  "word": "地下鉄",
+  "reading": "ちかてつ",
+  "viMeaning": "tàu điện ngầm"
+ },
+ {
+  "word": "新幹線",
+  "reading": "しんかんせん",
+  "viMeaning": "tàu cao tốc Shinkansen"
+ },
+ {
+  "word": "切符",
+  "reading": "きっぷ",
+  "viMeaning": "vé"
+ },
+ {
+  "word": "運賃",
+  "reading": "うんちん",
+  "viMeaning": "tiền vé / cước phí"
+ },
+ {
+  "word": "運転",
+  "reading": "うんてん",
+  "viMeaning": "lái xe"
+ },
+ {
+  "word": "乗り換え",
+  "reading": "のりかえ",
+  "viMeaning": "chuyển tàu / đổi tuyến"
+ },
+ {
+  "word": "乗り場",
+  "reading": "のりば",
+  "viMeaning": "bến / nơi lên xe"
+ },
+ {
+  "word": "片道",
+  "reading": "かたみち",
+  "viMeaning": "một chiều"
+ },
+ {
+  "word": "往復",
+  "reading": "おうふく",
+  "viMeaning": "khứ hồi"
+ },
+ {
+  "word": "渋滞",
+  "reading": "じゅうたい",
+  "viMeaning": "tắc đường"
+ },
+ {
+  "word": "出発",
+  "reading": "しゅっぱつ",
+  "viMeaning": "xuất phát / khởi hành"
+ },
+ {
+  "word": "到着",
+  "reading": "とうちゃく",
+  "viMeaning": "đến nơi"
+ },
+ {
+  "word": "渡る",
+  "reading": "わたる",
+  "viMeaning": "băng qua (đường, cầu)"
+ },
+ {
+  "word": "通う",
+  "reading": "かよう",
+  "viMeaning": "đi lại đều đặn (đi học, đi làm)"
+ },
+ {
+  "word": "値段",
+  "reading": "ねだん",
+  "viMeaning": "giá"
+ },
+ {
+  "word": "お金",
+  "reading": "おかね",
+  "viMeaning": "tiền"
+ },
+ {
+  "word": "買い物",
+  "reading": "かいもの",
+  "viMeaning": "mua sắm"
+ },
+ {
+  "word": "安売り",
+  "reading": "やすうり",
+  "viMeaning": "bán hạ giá"
+ },
+ {
+  "word": "割引",
+  "reading": "わりびき",
+  "viMeaning": "giảm giá"
+ },
+ {
+  "word": "レジ",
+  "reading": "レジ",
+  "viMeaning": "quầy thu ngân"
+ },
+ {
+  "word": "袋",
+  "reading": "ふくろ",
+  "viMeaning": "túi"
+ },
+ {
+  "word": "支払う",
+  "reading": "しはらう",
+  "viMeaning": "trả tiền / thanh toán"
+ },
+ {
+  "word": "現金",
+  "reading": "げんきん",
+  "viMeaning": "tiền mặt"
+ },
+ {
+  "word": "お釣り",
+  "reading": "おつり",
+  "viMeaning": "tiền thối"
+ },
+ {
+  "word": "おごる",
+  "reading": "おごる",
+  "viMeaning": "đãi / mời (ăn)"
+ },
+ {
+  "word": "注文",
+  "reading": "ちゅうもん",
+  "viMeaning": "đặt hàng / gọi món"
+ },
+ {
+  "word": "配達",
+  "reading": "はいたつ",
+  "viMeaning": "giao hàng"
+ },
+ {
+  "word": "返す",
+  "reading": "かえす",
+  "viMeaning": "trả lại"
+ },
+ {
+  "word": "交換",
+  "reading": "こうかん",
+  "viMeaning": "đổi / trao đổi"
+ },
+ {
+  "word": "足りない",
+  "reading": "たりない",
+  "viMeaning": "thiếu / không đủ"
+ },
+ {
+  "word": "被る",
+  "reading": "かぶる",
+  "viMeaning": "đội (lên đầu)"
+ },
+ {
+  "word": "はく",
+  "reading": "はく",
+  "viMeaning": "mặc / đi (quần, giày)"
+ },
+ {
+  "word": "汚れる",
+  "reading": "よごれる",
+  "viMeaning": "bị bẩn"
+ },
+ {
+  "word": "シャツ",
+  "reading": "シャツ",
+  "viMeaning": "áo sơ mi"
+ },
+ {
+  "word": "ズボン",
+  "reading": "ズボン",
+  "viMeaning": "quần dài"
+ },
+ {
+  "word": "スカート",
+  "reading": "スカート",
+  "viMeaning": "váy"
+ },
+ {
+  "word": "セーター",
+  "reading": "セーター",
+  "viMeaning": "áo len"
+ },
+ {
+  "word": "コート",
+  "reading": "コート",
+  "viMeaning": "áo khoác"
+ },
+ {
+  "word": "靴下",
+  "reading": "くつした",
+  "viMeaning": "tất / vớ"
+ },
+ {
+  "word": "ベルト",
+  "reading": "ベルト",
+  "viMeaning": "thắt lưng"
+ },
+ {
+  "word": "着物",
+  "reading": "きもの",
+  "viMeaning": "kimono / áo truyền thống Nhật"
+ },
+ {
+  "word": "糸",
+  "reading": "いと",
+  "viMeaning": "chỉ / sợi"
+ },
+ {
+  "word": "サイズ",
+  "reading": "サイズ",
+  "viMeaning": "cỡ / kích cỡ"
+ },
+ {
+  "word": "試着",
+  "reading": "しちゃく",
+  "viMeaning": "mặc thử"
+ },
+ {
+  "word": "晴れ",
+  "reading": "はれ",
+  "viMeaning": "trời nắng / trời quang"
+ },
+ {
+  "word": "曇り",
+  "reading": "くもり",
+  "viMeaning": "trời nhiều mây"
+ },
+ {
+  "word": "気温",
+  "reading": "きおん",
+  "viMeaning": "nhiệt độ không khí"
+ },
+ {
+  "word": "台風",
+  "reading": "たいふう",
+  "viMeaning": "bão"
+ },
+ {
+  "word": "地震",
+  "reading": "じしん",
+  "viMeaning": "động đất"
+ },
+ {
+  "word": "雷",
+  "reading": "かみなり",
+  "viMeaning": "sấm sét"
+ },
+ {
+  "word": "氷",
+  "reading": "こおり",
+  "viMeaning": "nước đá / băng"
+ },
+ {
+  "word": "曇る",
+  "reading": "くもる",
+  "viMeaning": "trở nên nhiều mây"
+ },
+ {
+  "word": "降る",
+  "reading": "ふる",
+  "viMeaning": "rơi (mưa, tuyết)"
+ },
+ {
+  "word": "季節",
+  "reading": "きせつ",
+  "viMeaning": "mùa"
+ },
+ {
+  "word": "犬",
+  "reading": "いぬ",
+  "viMeaning": "chó"
+ },
+ {
+  "word": "猫",
+  "reading": "ねこ",
+  "viMeaning": "mèo"
+ },
+ {
+  "word": "鳥",
+  "reading": "とり",
+  "viMeaning": "chim"
+ },
+ {
+  "word": "虫",
+  "reading": "むし",
+  "viMeaning": "côn trùng / sâu bọ"
+ },
+ {
+  "word": "動物",
+  "reading": "どうぶつ",
+  "viMeaning": "động vật"
+ },
+ {
+  "word": "馬",
+  "reading": "うま",
+  "viMeaning": "ngựa"
+ },
+ {
+  "word": "牛",
+  "reading": "うし",
+  "viMeaning": "bò"
+ },
+ {
+  "word": "畑",
+  "reading": "はたけ",
+  "viMeaning": "ruộng / nương"
+ },
+ {
+  "word": "庭",
+  "reading": "にわ",
+  "viMeaning": "vườn / sân"
+ },
+ {
+  "word": "竹",
+  "reading": "たけ",
+  "viMeaning": "tre"
+ },
+ {
+  "word": "波",
+  "reading": "なみ",
+  "viMeaning": "sóng"
+ },
+ {
+  "word": "島",
+  "reading": "しま",
+  "viMeaning": "đảo"
+ },
+ {
+  "word": "歌",
+  "reading": "うた",
+  "viMeaning": "bài hát"
+ },
+ {
+  "word": "絵",
+  "reading": "え",
+  "viMeaning": "tranh"
+ },
+ {
+  "word": "描く",
+  "reading": "かく",
+  "viMeaning": "vẽ"
+ },
+ {
+  "word": "スポーツ",
+  "reading": "スポーツ",
+  "viMeaning": "thể thao"
+ },
+ {
+  "word": "野球",
+  "reading": "やきゅう",
+  "viMeaning": "bóng chày"
+ },
+ {
+  "word": "サッカー",
+  "reading": "サッカー",
+  "viMeaning": "bóng đá"
+ },
+ {
+  "word": "水泳",
+  "reading": "すいえい",
+  "viMeaning": "bơi lội"
+ },
+ {
+  "word": "旅行",
+  "reading": "りょこう",
+  "viMeaning": "du lịch / chuyến đi"
+ },
+ {
+  "word": "散歩",
+  "reading": "さんぽ",
+  "viMeaning": "đi dạo"
+ },
+ {
+  "word": "釣り",
+  "reading": "つり",
+  "viMeaning": "câu cá"
+ },
+ {
+  "word": "ゴルフ",
+  "reading": "ゴルフ",
+  "viMeaning": "golf"
+ },
+ {
+  "word": "テニス",
+  "reading": "テニス",
+  "viMeaning": "quần vợt"
+ },
+ {
+  "word": "ゲーム",
+  "reading": "ゲーム",
+  "viMeaning": "trò chơi điện tử"
+ },
+ {
+  "word": "映画",
+  "reading": "えいが",
+  "viMeaning": "phim"
+ },
+ {
+  "word": "漫画",
+  "reading": "まんが",
+  "viMeaning": "truyện tranh / manga"
+ },
+ {
+  "word": "小説",
+  "reading": "しょうせつ",
+  "viMeaning": "tiểu thuyết"
+ },
+ {
+  "word": "切手を集める",
+  "reading": "きってをあつめる",
+  "viMeaning": "sưu tầm tem"
+ },
+ {
+  "word": "祭り",
+  "reading": "まつり",
+  "viMeaning": "lễ hội"
+ },
+ {
+  "word": "花見",
+  "reading": "はなみ",
+  "viMeaning": "ngắm hoa anh đào"
+ },
+ {
+  "word": "花火",
+  "reading": "はなび",
+  "viMeaning": "pháo hoa"
+ },
+ {
+  "word": "最近",
+  "reading": "さいきん",
+  "viMeaning": "gần đây"
+ },
+ {
+  "word": "もうすぐ",
+  "reading": "もうすぐ",
+  "viMeaning": "sắp tới / chẳng bao lâu nữa"
+ },
+ {
+  "word": "さっき",
+  "reading": "さっき",
+  "viMeaning": "lúc nãy / vừa nãy"
+ },
+ {
+  "word": "あとで",
+  "reading": "あとで",
+  "viMeaning": "lát nữa / sau"
+ },
+ {
+  "word": "終わり",
+  "reading": "おわり",
+  "viMeaning": "kết thúc"
+ },
+ {
+  "word": "始まり",
+  "reading": "はじまり",
+  "viMeaning": "bắt đầu / sự khởi đầu"
+ },
+ {
+  "word": "明日の朝",
+  "reading": "あしたのあさ",
+  "viMeaning": "sáng mai"
+ },
+ {
+  "word": "間に合う",
+  "reading": "まにあう",
+  "viMeaning": "kịp (giờ)"
+ },
+ {
+  "word": "遅れる",
+  "reading": "おくれる",
+  "viMeaning": "muộn / trễ"
+ },
+ {
+  "word": "十分",
+  "reading": "じゅうぶん",
+  "viMeaning": "đủ"
+ },
+ {
+  "word": "半端",
+  "reading": "はんぱ",
+  "viMeaning": "dở dang / lẻ / không trọn"
+ },
+ {
+  "word": "悲しい",
+  "reading": "かなしい",
+  "viMeaning": "buồn"
+ },
+ {
+  "word": "嬉しい",
+  "reading": "うれしい",
+  "viMeaning": "vui / mừng"
+ },
+ {
+  "word": "強い",
+  "reading": "つよい",
+  "viMeaning": "mạnh"
+ },
+ {
+  "word": "弱い",
+  "reading": "よわい",
+  "viMeaning": "yếu"
+ },
+ {
+  "word": "太い",
+  "reading": "ふとい",
+  "viMeaning": "dày / to / béo (vật)"
+ },
+ {
+  "word": "細い",
+  "reading": "ほそい",
+  "viMeaning": "mảnh / gầy / hẹp"
+ },
+ {
+  "word": "硬い",
+  "reading": "かたい",
+  "viMeaning": "cứng"
+ },
+ {
+  "word": "柔らかい",
+  "reading": "やわらかい",
+  "viMeaning": "mềm"
+ },
+ {
+  "word": "丸い",
+  "reading": "まるい",
+  "viMeaning": "tròn"
+ },
+ {
+  "word": "四角い",
+  "reading": "しかくい",
+  "viMeaning": "vuông / hình chữ nhật"
+ },
+ {
+  "word": "黄色い",
+  "reading": "きいろい",
+  "viMeaning": "vàng"
+ },
+ {
+  "word": "茶色い",
+  "reading": "ちゃいろい",
+  "viMeaning": "nâu"
+ },
+ {
+  "word": "優しい",
+  "reading": "やさしい",
+  "viMeaning": "hiền / dịu dàng / tử tế"
+ },
+ {
+  "word": "詳しい",
+  "reading": "くわしい",
+  "viMeaning": "chi tiết / am hiểu"
+ },
+ {
+  "word": "苦しい",
+  "reading": "くるしい",
+  "viMeaning": "đau khổ / khó khăn / khổ sở"
+ },
+ {
+  "word": "懐かしい",
+  "reading": "なつかしい",
+  "viMeaning": "nhớ / hoài niệm"
+ },
+ {
+  "word": "恥ずかしい",
+  "reading": "はずかしい",
+  "viMeaning": "xấu hổ / ngại"
+ },
+ {
+  "word": "面倒",
+  "reading": "めんどう",
+  "viMeaning": "phiền phức / rắc rối"
+ },
+ {
+  "word": "穏やか",
+  "reading": "おだやか",
+  "viMeaning": "êm dịu / ôn hòa / bình lặng"
+ },
+ {
+  "word": "磨く",
+  "reading": "みがく",
+  "viMeaning": "đánh bóng / đánh (răng)"
+ },
+ {
+  "word": "数える",
+  "reading": "かぞえる",
+  "viMeaning": "đếm"
+ },
+ {
+  "word": "計算する",
+  "reading": "けいさんする",
+  "viMeaning": "tính toán"
+ },
+ {
+  "word": "予約する",
+  "reading": "よやくする",
+  "viMeaning": "đặt trước"
+ },
+ {
+  "word": "付ける",
+  "reading": "つける",
+  "viMeaning": "bật (đèn) / gắn vào"
+ },
+ {
+  "word": "置く",
+  "reading": "おく",
+  "viMeaning": "đặt / để"
+ },
+ {
+  "word": "持ってくる",
+  "reading": "もってくる",
+  "viMeaning": "mang đến"
+ },
+ {
+  "word": "拾う",
+  "reading": "ひろう",
+  "viMeaning": "nhặt"
+ },
+ {
+  "word": "探す",
+  "reading": "さがす",
+  "viMeaning": "tìm kiếm"
+ },
+ {
+  "word": "見つかる",
+  "reading": "みつかる",
+  "viMeaning": "được tìm thấy"
+ },
+ {
+  "word": "見つける",
+  "reading": "みつける",
+  "viMeaning": "tìm thấy / phát hiện"
+ },
+ {
+  "word": "見せる",
+  "reading": "みせる",
+  "viMeaning": "cho xem"
+ },
+ {
+  "word": "起こる",
+  "reading": "おこる",
+  "viMeaning": "xảy ra"
+ },
+ {
+  "word": "起こす",
+  "reading": "おこす",
+  "viMeaning": "đánh thức / gây ra"
+ },
+ {
+  "word": "続く",
+  "reading": "つづく",
+  "viMeaning": "tiếp tục / kéo dài"
+ },
+ {
+  "word": "続ける",
+  "reading": "つづける",
+  "viMeaning": "tiếp tục (làm gì)"
+ },
+ {
+  "word": "やめる",
+  "reading": "やめる",
+  "viMeaning": "bỏ / thôi / dừng"
+ },
+ {
+  "word": "始める",
+  "reading": "はじめる",
+  "viMeaning": "bắt đầu (làm gì)"
+ },
+ {
+  "word": "しまう",
+  "reading": "しまう",
+  "viMeaning": "cất đi / cất giữ"
+ },
+ {
+  "word": "片付ける",
+  "reading": "かたづける",
+  "viMeaning": "dọn dẹp / sắp xếp gọn gàng"
+ },
+ {
+  "word": "扱う",
+  "reading": "あつかう",
+  "viMeaning": "xử lý / đối xử / sử dụng"
+ },
+ {
+  "word": "運ぶ",
+  "reading": "はこぶ",
+  "viMeaning": "mang / vận chuyển"
+ },
+ {
+  "word": "暮らす",
+  "reading": "くらす",
+  "viMeaning": "sống / sinh sống"
+ },
+ {
+  "word": "休憩する",
+  "reading": "きゅうけいする",
+  "viMeaning": "nghỉ giải lao"
+ },
+ {
+  "word": "散歩する",
+  "reading": "さんぽする",
+  "viMeaning": "đi dạo"
+ },
+ {
+  "word": "卒業する",
+  "reading": "そつぎょうする",
+  "viMeaning": "tốt nghiệp"
+ },
+ {
+  "word": "紹介する",
+  "reading": "しょうかいする",
+  "viMeaning": "giới thiệu"
+ },
+ {
+  "word": "案内する",
+  "reading": "あんないする",
+  "viMeaning": "hướng dẫn / dẫn đường"
+ },
+ {
+  "word": "聞こえる",
+  "reading": "きこえる",
+  "viMeaning": "nghe thấy / nghe được"
+ },
+ {
+  "word": "見える",
+  "reading": "みえる",
+  "viMeaning": "nhìn thấy / trông thấy"
+ },
+ {
+  "word": "呼ぶ",
+  "reading": "よぶ",
+  "viMeaning": "gọi / mời"
+ },
+ {
+  "word": "叫ぶ",
+  "reading": "さけぶ",
+  "viMeaning": "hét / kêu lớn"
+ },
+ {
+  "word": "伝える",
+  "reading": "つたえる",
+  "viMeaning": "truyền đạt / nhắn lại"
+ },
+ {
+  "word": "誘う",
+  "reading": "さそう",
+  "viMeaning": "rủ / mời"
+ },
+ {
+  "word": "急に",
+  "reading": "きゅうに",
+  "viMeaning": "đột nhiên"
+ },
+ {
+  "word": "断る",
+  "reading": "ことわる",
+  "viMeaning": "từ chối"
+ },
+ {
+  "word": "頼む",
+  "reading": "たのむ",
+  "viMeaning": "nhờ / yêu cầu"
+ },
+ {
+  "word": "許す",
+  "reading": "ゆるす",
+  "viMeaning": "tha thứ / cho phép"
+ },
+ {
+  "word": "褒める",
+  "reading": "ほめる",
+  "viMeaning": "khen"
+ },
+ {
+  "word": "叱る",
+  "reading": "しかる",
+  "viMeaning": "mắng"
+ },
+ {
+  "word": "聞き返す",
+  "reading": "ききかえす",
+  "viMeaning": "hỏi lại"
+ },
+ {
+  "word": "相談する",
+  "reading": "そうだんする",
+  "viMeaning": "bàn bạc / tham khảo ý kiến"
+ },
+ {
+  "word": "感謝する",
+  "reading": "かんしゃする",
+  "viMeaning": "cảm ơn / biết ơn"
+ },
+ {
+  "word": "謝る",
+  "reading": "あやまる",
+  "viMeaning": "xin lỗi"
+ },
+ {
+  "word": "驚く",
+  "reading": "おどろく",
+  "viMeaning": "ngạc nhiên / kinh ngạc"
+ },
+ {
+  "word": "返事する",
+  "reading": "へんじする",
+  "viMeaning": "trả lời / hồi âm"
+ },
+ {
+  "word": "招待する",
+  "reading": "しょうたいする",
+  "viMeaning": "mời"
+ },
+ {
+  "word": "連絡する",
+  "reading": "れんらくする",
+  "viMeaning": "liên lạc"
+ },
+ {
+  "word": "合う",
+  "reading": "あう",
+  "viMeaning": "hợp / vừa / khớp"
+ },
+ {
+  "word": "褒め言葉",
+  "reading": "ほめことば",
+  "viMeaning": "lời khen"
+ },
+ {
+  "word": "言葉",
+  "reading": "ことば",
+  "viMeaning": "từ / lời nói / ngôn ngữ"
+ },
+ {
+  "word": "挨拶",
+  "reading": "あいさつ",
+  "viMeaning": "lời chào"
+ },
+ {
+  "word": "会話",
+  "reading": "かいわ",
+  "viMeaning": "hội thoại"
+ },
+ {
+  "word": "発音",
+  "reading": "はつおん",
+  "viMeaning": "phát âm"
+ },
+ {
+  "word": "登る",
+  "reading": "のぼる",
+  "viMeaning": "leo / trèo"
+ },
+ {
+  "word": "進む",
+  "reading": "すすむ",
+  "viMeaning": "tiến lên / tiến về phía trước"
+ },
+ {
+  "word": "戻る",
+  "reading": "もどる",
+  "viMeaning": "quay lại / trở về"
+ },
+ {
+  "word": "離れる",
+  "reading": "はなれる",
+  "viMeaning": "rời xa / tách ra"
+ },
+ {
+  "word": "追いかける",
+  "reading": "おいかける",
+  "viMeaning": "đuổi theo"
+ },
+ {
+  "word": "逃げる",
+  "reading": "にげる",
+  "viMeaning": "chạy trốn / trốn thoát"
+ },
+ {
+  "word": "着陸する",
+  "reading": "ちゃくりくする",
+  "viMeaning": "hạ cánh (máy bay)"
+ },
+ {
+  "word": "旅行する",
+  "reading": "りょこうする",
+  "viMeaning": "du lịch"
+ },
+ {
+  "word": "引っ越す",
+  "reading": "ひっこす",
+  "viMeaning": "chuyển nhà"
+ },
+ {
+  "word": "近づく",
+  "reading": "ちかづく",
+  "viMeaning": "đến gần / lại gần"
+ },
+ {
+  "word": "通過する",
+  "reading": "つうかする",
+  "viMeaning": "đi qua (không dừng)"
+ },
+ {
+  "word": "ちゃんと",
+  "reading": "ちゃんと",
+  "viMeaning": "đàng hoàng / cẩn thận / đúng giờ"
+ },
+ {
+  "word": "しっかり",
+  "reading": "しっかり",
+  "viMeaning": "chắc chắn / vững vàng / đáng tin cậy"
+ },
+ {
+  "word": "どんどん",
+  "reading": "どんどん",
+  "viMeaning": "nhanh chóng / liên tục"
+ },
+ {
+  "word": "いよいよ",
+  "reading": "いよいよ",
+  "viMeaning": "cuối cùng thì / sắp đến lúc (mong chờ từ lâu)"
+ },
+ {
+  "word": "やっと",
+  "reading": "やっと",
+  "viMeaning": "cuối cùng cũng (sau nỗ lực)"
+ },
+ {
+  "word": "とうとう",
+  "reading": "とうとう",
+  "viMeaning": "rốt cuộc / cuối cùng"
+ },
+ {
+  "word": "初めて",
+  "reading": "はじめて",
+  "viMeaning": "lần đầu tiên"
+ },
+ {
+  "word": "必ず",
+  "reading": "かならず",
+  "viMeaning": "nhất định / chắc chắn"
+ },
+ {
+  "word": "絶対に",
+  "reading": "ぜったいに",
+  "viMeaning": "tuyệt đối / nhất định"
+ },
+ {
+  "word": "偶然",
+  "reading": "ぐうぜん",
+  "viMeaning": "tình cờ / ngẫu nhiên"
+ },
+ {
+  "word": "わざわざ",
+  "reading": "わざわざ",
+  "viMeaning": "cất công / mất công đặc biệt"
+ },
+ {
+  "word": "のろのろ",
+  "reading": "のろのろ",
+  "viMeaning": "chậm chạp / lề mề"
+ },
+ {
+  "word": "どきどき",
+  "reading": "どきどき",
+  "viMeaning": "hồi hộp / tim đập thình thịch"
+ },
+ {
+  "word": "わくわく",
+  "reading": "わくわく",
+  "viMeaning": "háo hức / phấn khích"
+ },
+ {
+  "word": "はらはら",
+  "reading": "はらはら",
+  "viMeaning": "lo lắng / thấp thỏm"
+ },
+ {
+  "word": "ぺこぺこ",
+  "reading": "ぺこぺこ",
+  "viMeaning": "đói meo / đói lả"
+ },
+ {
+  "word": "ぐっすり",
+  "reading": "ぐっすり",
+  "viMeaning": "ngon lành / say (ngủ)"
+ },
+ {
+  "word": "うっかり",
+  "reading": "うっかり",
+  "viMeaning": "sơ ý / lỡ / vô ý"
+ },
+ {
+  "word": "こっそり",
+  "reading": "こっそり",
+  "viMeaning": "lén lút / âm thầm"
+ },
+ {
+  "word": "じろじろ",
+  "reading": "じろじろ",
+  "viMeaning": "nhìn chằm chằm / nhìn soi mói"
+ },
+ {
+  "word": "さっと",
+  "reading": "さっと",
+  "viMeaning": "nhanh chóng / vội"
+ },
+ {
+  "word": "ぼんやり",
+  "reading": "ぼんやり",
+  "viMeaning": "mơ hồ / lơ đãng / thẫn thờ"
+ },
+ {
+  "word": "はたして",
+  "reading": "はたして",
+  "viMeaning": "quả thật / quả nhiên"
+ },
+ {
+  "word": "まさか",
+  "reading": "まさか",
+  "viMeaning": "không lẽ nào / làm gì có chuyện"
+ },
+ {
+  "word": "やはり",
+  "reading": "やはり",
+  "viMeaning": "quả nhiên / rốt cuộc"
+ },
+ {
+  "word": "めったに",
+  "reading": "めったに",
+  "viMeaning": "hiếm khi (đi với phủ định)"
+ },
+ {
+  "word": "しばらく",
+  "reading": "しばらく",
+  "viMeaning": "một lúc / một thời gian"
+ },
+ {
+  "word": "もう少し",
+  "reading": "もうすこし",
+  "viMeaning": "thêm một chút nữa"
+ },
+ {
+  "word": "かなり",
+  "reading": "かなり",
+  "viMeaning": "khá / tương đối"
+ },
+ {
+  "word": "けっこう",
+  "reading": "けっこう",
+  "viMeaning": "khá / tương đối"
+ },
+ {
+  "word": "たいてい",
+  "reading": "たいてい",
+  "viMeaning": "thường / phần lớn"
+ },
+ {
+  "word": "それに",
+  "reading": "それに",
+  "viMeaning": "hơn nữa / thêm vào đó"
+ },
+ {
+  "word": "それとも",
+  "reading": "それとも",
+  "viMeaning": "hay là"
+ },
+ {
+  "word": "では",
+  "reading": "では",
+  "viMeaning": "vậy thì / nếu thế thì"
+ },
+ {
+  "word": "じゃあ",
+  "reading": "じゃあ",
+  "viMeaning": "vậy thì (suồng sã)"
+ },
+ {
+  "word": "それなら",
+  "reading": "それなら",
+  "viMeaning": "nếu vậy thì"
+ },
+ {
+  "word": "ところで",
+  "reading": "ところで",
+  "viMeaning": "nhân tiện"
+ },
+ {
+  "word": "さらに",
+  "reading": "さらに",
+  "viMeaning": "hơn nữa / thêm nữa"
+ },
+ {
+  "word": "つまり",
+  "reading": "つまり",
+  "viMeaning": "tóm lại / nói cách khác"
+ },
+ {
+  "word": "しかし",
+  "reading": "しかし",
+  "viMeaning": "tuy nhiên / nhưng"
+ },
+ {
+  "word": "そのうえ",
+  "reading": "そのうえ",
+  "viMeaning": "hơn nữa / vả lại"
+ },
+ {
+  "word": "例えば",
+  "reading": "たとえば",
+  "viMeaning": "ví dụ"
+ },
+ {
+  "word": "何語",
+  "reading": "なにご",
+  "viMeaning": "tiếng gì / ngôn ngữ nào"
+ },
+ {
+  "word": "どうやって",
+  "reading": "どうやって",
+  "viMeaning": "bằng cách nào / làm thế nào"
+ },
+ {
+  "word": "なんで",
+  "reading": "なんで",
+  "viMeaning": "tại sao (suồng sã)"
+ },
+ {
+  "word": "どのぐらい",
+  "reading": "どのぐらい",
+  "viMeaning": "bao lâu / bao nhiêu"
+ }
+]
