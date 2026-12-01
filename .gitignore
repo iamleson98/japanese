@@ -53,3 +53,5 @@ prompt
 server.log
 # Skills directory
 /skills/
+# content backups (scripts/export-content.ts)
+/backup/
