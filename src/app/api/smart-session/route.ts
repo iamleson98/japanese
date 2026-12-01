@@ -22,6 +22,10 @@ export const dynamic = "force-dynamic";
 const LEVEL_ORDER = ["N5", "N4", "N3", "N2", "N1"] as const;
 const LEVEL_RANK: Record<string, number> = { N5: 0, N4: 1, N3: 2, N2: 3, N1: 4 };
 
+// Beginner kana pacing: 8/day until the 46 basic hiragana are started, then 5/day alongside vocabulary.
+const KANA_PER_DAY_BEGINNER = 8;
+const KANA_PER_DAY_LATER = 5;
+
 function localDayKey(d: Date): string {
   const y = d.getFullYear();
   const m = String(d.getMonth() + 1).padStart(2, "0");
@@ -49,7 +53,7 @@ function mulberry32(seed: number) {
 }
 
 type QuizQuestion = {
-  kind: "vocab-meaning" | "vocab-reading" | "kanji-meaning" | "grammar";
+  kind: "vocab-meaning" | "vocab-reading" | "kanji-meaning" | "grammar" | "kana-romaji";
   prompt: string;
   promptVi?: string | null;
   options: string[];
@@ -88,8 +92,9 @@ export async function GET(req: Request) {
   const rand = mulberry32(hashString(dateKey));
 
   // ---------- Gather data ----------
-  const [vocab, kanjiRows, grammarRows, passages, allProgress, sentenceRows, statsRows, activityRows] = await Promise.all([
+  const [vocab, kanaRows, kanjiRows, grammarRows, passages, allProgress, sentenceRows, statsRows, activityRows, pastSessions] = await Promise.all([
     db.select().from(schema.vocabulary),
+    db.select().from(schema.kana),
     db.select().from(schema.kanji),
     db.select().from(schema.grammar),
     db.select().from(schema.comprehensionPassage),
@@ -97,6 +102,7 @@ export async function GET(req: Request) {
     db.select().from(schema.minedSentence),
     db.select().from(schema.stats),
     db.select().from(schema.dailyActivity),
+    db.select().from(schema.studySession),
   ]);
 
   const vocabById = new Map(vocab.map((v) => [v.id, v]));
@@ -133,6 +139,20 @@ export async function GET(req: Request) {
   }
   const totalDue = Object.values(dueByType).reduce((a, b) => a + b, 0);
 
+  // ---------- Kana first (complete beginners) ----------
+  // Order: basic hiragana -> voiced/small-ya hiragana -> katakana.
+  // Until all 46 basic hiragana are started, new cards are kana only
+  // (no vocabulary, grammar or passages a beginner cannot read yet).
+  const kanaGroup = (k: (typeof kanaRows)[number]) =>
+    k.type === "hiragana" ? (["dakuten", "handakuten", "yoon"].includes(k.row) ? 1 : 0) : 2;
+  const kanaSequence = [...kanaRows].sort((a, b) => kanaGroup(a) - kanaGroup(b) || a.order - b.order);
+  const startedKanaIds = new Set(allProgress.filter((p) => p.itemType === "kana").map((p) => p.itemId));
+  const basicHiragana = kanaSequence.filter((k) => kanaGroup(k) === 0);
+  const basicStarted = basicHiragana.filter((k) => startedKanaIds.has(k.id)).length;
+  const kanaPhase = basicHiragana.length > 0 && basicStarted < basicHiragana.length;
+  const kanaPerDay = kanaPhase ? KANA_PER_DAY_BEGINNER : KANA_PER_DAY_LATER;
+  const newKana = kanaSequence.filter((k) => !startedKanaIds.has(k.id)).slice(0, kanaPerDay);
+
   // ---------- New cards: frequency-first ordering ----------
   const startedVocabIds = new Set(allProgress.filter((p) => p.itemType === "vocabulary").map((p) => p.itemId));
   const freshQueue = vocab
@@ -142,16 +162,49 @@ export async function GET(req: Request) {
       if (lr !== 0) return lr;
       return a.order - b.order;
     });
-  const newCards = freshQueue.slice(0, newPerDay);
+  const newVocab = kanaPhase ? [] : freshQueue.slice(0, newPerDay);
+  const newCardItems = [
+    ...newKana.map((k) => ({
+      id: k.id,
+      itemType: "kana" as const,
+      word: k.char,
+      reading: k.romaji,
+      meaning: `sounds like "${k.romaji}"`,
+      viMeaning: null,
+      romaji: k.romaji,
+      level: "N5",
+      exampleJp: null,
+      exampleEn: null,
+    })),
+    ...newVocab.map((v) => ({
+      id: v.id,
+      itemType: "vocabulary" as const,
+      word: v.word,
+      reading: v.reading,
+      meaning: v.meaning,
+      viMeaning: v.viMeaning,
+      romaji: v.romaji,
+      level: v.level,
+      exampleJp: v.exampleJp,
+      exampleEn: v.exampleEn,
+    })),
+  ];
+
+  // Past sessions drive the in-order grammar / passage pick (today's row excluded
+  // so the plan stays stable if today's session is already logged).
+  const earlierSessions = pastSessions.filter((s) => s.date !== dateKey);
+  const grammarDoneBefore = earlierSessions.filter((s) => s.grammarDone > 0).length;
+  const inputDoneBefore = earlierSessions.filter((s) => s.inputDone > 0).length;
 
   // ---------- Grammar of the day ----------
-  const grammarPool = grammarRows
-    .filter((g) => g.level === level)
-    .sort((a, b) => a.order - b.order);
-  const grammarPoolFinal = grammarPool.length ? grammarPool : grammarRows.sort((a, b) => a.order - b.order);
+  // Taught in lesson order (not random): one new point per completed grammar block.
+  const byLesson = (a: (typeof grammarRows)[number], b: (typeof grammarRows)[number]) =>
+    (a.lesson ?? 99) - (b.lesson ?? 99) || a.order - b.order;
+  const grammarPool = grammarRows.filter((g) => g.level === level).sort(byLesson);
+  const grammarPoolFinal = grammarPool.length ? grammarPool : [...grammarRows].sort(byLesson);
   let grammarOfDay: any = null;
-  if (grammarPoolFinal.length) {
-    const g = grammarPoolFinal[Math.floor(rand() * grammarPoolFinal.length)];
+  if (grammarPoolFinal.length && !kanaPhase) {
+    const g = grammarPoolFinal[grammarDoneBefore % grammarPoolFinal.length];
     grammarOfDay = {
       id: g.id,
       title: g.title,
@@ -174,10 +227,12 @@ export async function GET(req: Request) {
   const levelPassages = passages.filter((p) => p.level === level);
   const pool = levelPassages.length ? levelPassages : passages;
   const typed = pool.filter((p) => p.type === (wantListening ? "listening" : "reading"));
-  const passagePool = typed.length ? typed : pool;
+  const passagePool = [...(typed.length ? typed : pool)].sort(
+    (a, b) => (a.lesson ?? 99) - (b.lesson ?? 99) || a.order - b.order,
+  );
   let passageOfDay: any = null;
-  if (passagePool.length) {
-    const p = passagePool[Math.floor(rand() * passagePool.length)];
+  if (passagePool.length && !kanaPhase) {
+    const p = passagePool[inputDoneBefore % passagePool.length];
     passageOfDay = {
       id: p.id,
       type: p.type,
@@ -198,11 +253,31 @@ export async function GET(req: Request) {
     const p = progressByItem.get(`vocabulary:${v.id}`);
     return p && p.reps > 0;
   });
-  const quizPool = learnedVocab.length >= 5 ? learnedVocab : vocab.filter((v) => v.level === level);
+  // Quiz only on things the learner has met: learned words + today's new words.
+  const quizPool = [...learnedVocab, ...newVocab];
   const questions: QuizQuestion[] = [];
 
+  // Kana phase: quiz on kana already started + today's new kana
+  if (kanaPhase) {
+    const kanaPool = kanaSequence.filter((k) => startedKanaIds.has(k.id) || newKana.some((n) => n.id === k.id));
+    for (const k of shuffleSeeded(kanaPool, rand).slice(0, 5)) {
+      const distractors = shuffleSeeded(
+        kanaPool.filter((d) => d.romaji !== k.romaji).map((d) => d.romaji),
+        rand,
+      ).slice(0, 3);
+      if (distractors.length < 3) continue;
+      questions.push({
+        kind: "kana-romaji",
+        prompt: k.char,
+        options: shuffleSeeded([k.romaji, ...distractors.filter((d, i, a) => a.indexOf(d) === i)], rand),
+        answer: k.romaji,
+        explanation: `${k.char} = ${k.romaji}`,
+      });
+    }
+  }
+
   // 2x vocab meaning
-  const meaningPicks = shuffleSeeded(quizPool, rand).slice(0, 2);
+  const meaningPicks = shuffleSeeded(quizPool, rand).slice(0, kanaPhase ? 0 : 2);
   for (const v of meaningPicks) {
     const distractors = vocab
       .filter((d) => d.id !== v.id && d.level === v.level && d.meaning !== v.meaning)
@@ -221,7 +296,7 @@ export async function GET(req: Request) {
   }
 
   // 1x vocab reading
-  const readPick = shuffleSeeded(quizPool, rand)[0];
+  const readPick = kanaPhase ? undefined : shuffleSeeded(quizPool, rand)[0];
   if (readPick) {
     const distractors = vocab
       .filter((d) => d.id !== readPick.id && d.reading !== readPick.reading)
@@ -242,8 +317,7 @@ export async function GET(req: Request) {
     const p = progressByItem.get(`kanji:${k.id}`);
     return p && p.reps > 0;
   });
-  const kanjiPool = learnedKanji.length ? learnedKanji : kanjiRows.filter((k) => k.level === level);
-  const kanjiPick = kanjiPool.length ? shuffleSeeded(kanjiPool, rand)[0] : null;
+  const kanjiPick = learnedKanji.length ? shuffleSeeded(learnedKanji, rand)[0] : null;
   if (kanjiPick) {
     const distractors = kanjiRows
       .filter((d) => d.id !== kanjiPick.id && d.meaning !== kanjiPick.meaning)
@@ -283,7 +357,7 @@ export async function GET(req: Request) {
     3,
     Math.round(
       Math.min(totalDue, 30) * 0.25 +
-        newCards.length * 0.4 +
+        newCardItems.length * 0.4 +
         (grammarOfDay ? 3 : 0) +
         (passageOfDay ? 4 : 0) +
         questions.length * 0.5,
@@ -294,6 +368,8 @@ export async function GET(req: Request) {
     dateKey,
     level,
     newPerDay,
+    kanaPhase,
+    kanaProgress: { started: basicStarted, total: basicHiragana.length },
     today: {
       completed: Boolean(todaySession),
       session: todaySession,
@@ -311,19 +387,10 @@ export async function GET(req: Request) {
         capped: Math.min(totalDue, 40),
       },
       newCards: {
-        count: newCards.length,
-        level: newCards.length ? newCards[0].level : level,
-        items: newCards.map((v) => ({
-          id: v.id,
-          word: v.word,
-          reading: v.reading,
-          meaning: v.meaning,
-          viMeaning: v.viMeaning,
-          romaji: v.romaji,
-          level: v.level,
-          exampleJp: v.exampleJp,
-          exampleEn: v.exampleEn,
-        })),
+        count: newCardItems.length,
+        level: newVocab.length ? newVocab[0].level : level,
+        kanaCount: newKana.length,
+        items: newCardItems,
       },
       grammar: grammarOfDay,
       passage: passageOfDay,
