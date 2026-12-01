@@ -78,6 +78,9 @@ export async function GET(req: Request) {
       db.select().from(schema.kanji).where(eq(schema.kanji.level, lesson.level)),
     ]);
 
+    // Grammar points in teaching order within a lesson
+    grammar.sort((a, b) => a.order - b.order);
+
     // Parse grammar JSON fields
     const grammarParsed = grammar.map((g) => ({
       ...g,

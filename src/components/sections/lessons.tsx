@@ -25,6 +25,7 @@ import { SectionHeader, EmptyState, LevelBadge } from "./_primitives";
 import { speakJapanese } from "@/lib/sections/shared";
 import { Furigana } from "@/components/app/furigana";
 import { getFlashcardsHref, getSectionHref } from "@/lib/routes";
+import { useApp } from "@/lib/store";
 
 type LessonDef = {
   id: number;
@@ -139,6 +140,21 @@ export function LessonsSection() {
         jp="学習コース"
         description="A Minna-no-Nihongo-inspired curriculum from beginner (N5) to intermediate (N3). Each lesson follows Grammar → Vocabulary → Kanji → Examples → Practice → Review. Periodic review lessons consolidate what you've learned."
       />
+
+      {/* Start-here guide for complete beginners */}
+      <div className="mb-6 rounded-xl border border-primary/30 bg-primary/5 p-4">
+        <h3 className="text-sm font-semibold">New to Japanese? Start here</h3>
+        <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm text-muted-foreground">
+          <li>
+            <button onClick={() => router.push(getSectionHref("smart-study"))} className="font-medium text-primary hover:underline">
+              Daily session
+            </button>{" "}
+            — learns hiragana first (8 a day), then katakana, words and grammar in the right order.
+          </li>
+          <li>When you can read hiragana, follow the lessons below from Lesson 1, in order.</li>
+          <li>Kanji come from lesson 2 on — learn only a few at a time.</li>
+        </ol>
+      </div>
 
       {/* Roadmap progress bar */}
       <RoadmapProgress lessons={lessons} />
@@ -461,6 +477,8 @@ function StepGrammar({ detail, onReview }: { detail: LessonDetail; onReview: (le
 
 function StepVocab({ detail, onGoVocab, onReview }: { detail: LessonDetail; onGoVocab: () => void; onReview: (level: string) => void }) {
   const vocab = detail.vocab;
+  const showVi = useApp((s) => s.showVietnamese);
+  const romajiMode = useApp((s) => s.romajiMode);
   if (!vocab.length) return <EmptyState icon={BookOpen} title="No vocabulary for this lesson" />;
   return (
     <div>
@@ -475,7 +493,9 @@ function StepVocab({ detail, onGoVocab, onReview }: { detail: LessonDetail; onGo
                   <Volume2 className="h-3.5 w-3.5" />
                 </button>
               </div>
+              {romajiMode !== "never" && v.romaji && <p className="text-[11px] italic text-muted-foreground/70">{v.romaji}</p>}
               <p className="text-xs text-muted-foreground">{v.meaning}</p>
+              {showVi && v.viMeaning && <p className="text-xs text-muted-foreground/80">{v.viMeaning}</p>}
             </div>
             {v.pos && <span className="text-[10px] uppercase text-muted-foreground">{v.pos}</span>}
           </div>

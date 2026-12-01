@@ -351,7 +351,7 @@ function OverviewPhase({
       active: plan.plan.newCards.count > 0,
     },
     { icon: Languages, label: "Grammar spotlight", meta: plan.plan.grammar ? plan.plan.grammar.title : plan.kanaPhase ? "unlocks after hiragana" : "—", active: Boolean(plan.plan.grammar) },
-    { icon: Headphones, label: plan.plan.passage?.type === "reading" ? "Reading dojo" : "Listening dojo", meta: plan.plan.passage ? plan.plan.passage.title : plan.kanaPhase ? "unlocks after hiragana" : "—", active: Boolean(plan.plan.passage) },
+    { icon: Headphones, label: plan.plan.passage?.type === "reading" ? "Reading dojo" : "Listening dojo", meta: plan.plan.passage ? plan.plan.passage.title : plan.kanaPhase ? "unlocks after hiragana" : "unlocks after ~30 words", active: Boolean(plan.plan.passage) },
     { icon: ListChecks, label: "Quick quiz", meta: `${plan.plan.quiz.questions.length} mixed questions`, active: plan.plan.quiz.questions.length > 0 },
   ];
 

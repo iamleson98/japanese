@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { db, schema } from "@/db";
 import { eq } from "drizzle-orm";
 import { v4 as uuid } from "uuid";
+import { kanaGroup, sortKanaForTeaching } from "@/lib/kana-order";
 
 export const dynamic = "force-dynamic";
 
@@ -25,6 +26,7 @@ const LEVEL_RANK: Record<string, number> = { N5: 0, N4: 1, N3: 2, N2: 3, N1: 4 }
 // Beginner kana pacing: 8/day until the 46 basic hiragana are started, then 5/day alongside vocabulary.
 const KANA_PER_DAY_BEGINNER = 8;
 const KANA_PER_DAY_LATER = 5;
+const PASSAGE_UNLOCK_WORDS = 30;
 
 function localDayKey(d: Date): string {
   const y = d.getFullYear();
@@ -143,9 +145,7 @@ export async function GET(req: Request) {
   // Order: basic hiragana -> voiced/small-ya hiragana -> katakana.
   // Until all 46 basic hiragana are started, new cards are kana only
   // (no vocabulary, grammar or passages a beginner cannot read yet).
-  const kanaGroup = (k: (typeof kanaRows)[number]) =>
-    k.type === "hiragana" ? (["dakuten", "handakuten", "yoon"].includes(k.row) ? 1 : 0) : 2;
-  const kanaSequence = [...kanaRows].sort((a, b) => kanaGroup(a) - kanaGroup(b) || a.order - b.order);
+  const kanaSequence = sortKanaForTeaching(kanaRows);
   const startedKanaIds = new Set(allProgress.filter((p) => p.itemType === "kana").map((p) => p.itemId));
   const basicHiragana = kanaSequence.filter((k) => kanaGroup(k) === 0);
   const basicStarted = basicHiragana.filter((k) => startedKanaIds.has(k.id)).length;
@@ -231,7 +231,9 @@ export async function GET(req: Request) {
     (a, b) => (a.lesson ?? 99) - (b.lesson ?? 99) || a.order - b.order,
   );
   let passageOfDay: any = null;
-  if (passagePool.length && !kanaPhase) {
+  // Listening/reading passages unlock after ~3 days of words (30 started) so the first one is not a wall of unknown text.
+  const passageUnlocked = startedVocabIds.size >= PASSAGE_UNLOCK_WORDS;
+  if (passagePool.length && !kanaPhase && passageUnlocked) {
     const p = passagePool[inputDoneBefore % passagePool.length];
     passageOfDay = {
       id: p.id,

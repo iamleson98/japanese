@@ -29,6 +29,7 @@ import {
   Keyboard,
   Clock,
 } from "@/components/app/imports";
+import { useApp } from "@/lib/store";
 import { StatCard, LevelPathCard } from "./_primitives";
 import { LEVEL_DESC, speakJapanese } from "@/lib/sections/shared";
 import { Furigana } from "@/components/app/furigana";
@@ -71,7 +72,9 @@ export function DashboardSection() {
     reviews: number;
     newCards: number;
     completed: boolean;
+    kanaPhase: boolean;
   } | null>(null);
+  const newPerDay = useApp((s) => s.newPerDay);
   const [loading, setLoading] = React.useState(true);
 
   const load = React.useCallback(() => {
@@ -80,7 +83,7 @@ export function DashboardSection() {
       .then((r) => r.json())
       .then((d) => setData(d))
       .finally(() => setLoading(false));
-    fetch("/api/smart-session?newPerDay=10")
+    fetch(`/api/smart-session?newPerDay=${newPerDay}`)
       .then((r) => r.json())
       .then((d) =>
         setSession({
@@ -88,10 +91,11 @@ export function DashboardSection() {
           reviews: Math.min(d?.plan?.reviews?.total ?? 0, 40),
           newCards: d?.plan?.newCards?.count ?? 0,
           completed: Boolean(d?.today?.completed),
+          kanaPhase: Boolean(d?.kanaPhase),
         }),
       )
       .catch(() => {});
-  }, []);
+  }, [newPerDay]);
 
   React.useEffect(() => {
     load();
@@ -147,11 +151,11 @@ export function DashboardSection() {
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-background/70 dark:bg-background/40 border border-border px-3 py-1 font-medium">
               <Layers3 className="h-3.5 w-3.5 text-primary" />
-              {session ? `${session.newCards} new` : "— new"}
+              {session ? `${session.newCards} new${session.kanaPhase ? " kana" : ""}` : "— new"}
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-background/70 dark:bg-background/40 border border-border px-3 py-1 font-medium">
               <Languages className="h-3.5 w-3.5 text-primary" />
-              grammar · dojo · quiz
+              {session?.kanaPhase ? "hiragana · quiz" : "grammar · dojo · quiz"}
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-background/70 dark:bg-background/40 border border-border px-3 py-1 font-medium">
               <Clock className="h-3.5 w-3.5 text-primary" />
