@@ -12,7 +12,7 @@ const DIGRAPHS: Record<string, string> = {
   gya: "ぎゃ", gyu: "ぎゅ", gyo: "ぎょ",
   sha: "しゃ", shu: "しゅ", sho: "しょ",
   sya: "しゃ", syu: "しゅ", syo: "しょ",
-  ja: "じゃ", ju: "じゅ", jo: "じょ",
+  ja: "じゃ", ju: "じゅ", jo: "じょ", je: "じぇ", we: "うぇ", wi: "うぃ",
   jya: "じゃ", jyu: "じゅ", jyo: "じょ",
   zya: "じゃ", zyu: "じゅ", zyo: "じょ",
   cha: "ちゃ", chu: "ちゅ", cho: "ちょ",
@@ -89,8 +89,8 @@ export function romajiToKana(input: string): string {
       i += 1;
       continue;
     }
-    // "t" before "chi" → sokuon っ, then ち matches naturally (itchi → いっち)
-    if (s[i] === "t" && s.startsWith("chi", i + 1)) {
+    // "t" before "ch…" → sokuon っ, then ち/ちゃ matches naturally (itchi → いっち, shutchou → しゅっちょう)
+    if (s[i] === "t" && s.startsWith("ch", i + 1)) {
       out += "っ";
       i += 1;
       continue;
@@ -113,6 +113,9 @@ export function romajiToKana(input: string): string {
     } else if (SYLLABLES[three]) { // 3-char syllables: chi, tsu, shi
       out += SYLLABLES[three];
       i += 3;
+    } else if (DIGRAPHS[two]) { // 2-char digraphs: ja, ju, jo, je, fa, fi, fe, fo…
+      out += DIGRAPHS[two];
+      i += 2;
     } else if (SYLLABLES[two]) {
       out += SYLLABLES[two];
       i += 2;
@@ -127,10 +130,30 @@ export function romajiToKana(input: string): string {
   return out;
 }
 
-const KANA_NORMALIZE_RE = /[\s\-_.、。,.'"・ー]/g;
+const KANA_NORMALIZE_RE = /[\s\-_.、。,.'"・]/g;
 
+// Vowel (あ/い/う/え/お) of a hiragana, used to expand the katakana long-vowel mark ー.
+const VOWEL_ROWS: [string, string][] = [
+  ["あかさたなはまやらわがざだばぱぁゃゎ", "あ"],
+  ["いきしちにひみりぎじぢびぴぃ", "い"],
+  ["うくすつぬふむゆるぐずづぶぷぅゅ", "う"],
+  ["えけせてねへめれげぜでべぺぇ", "え"],
+  ["おこそとのほもよろをごぞどぼぽぉょ", "お"],
+];
+function vowelOf(ch: string): string {
+  for (const [chars, v] of VOWEL_ROWS) if (chars.includes(ch)) return v;
+  return "";
+}
+
+/** Katakana → hiragana, and ー expanded to the previous vowel (コーヒー → こおひい). */
 export function normalizeKana(s: string): string {
-  return s.replace(KANA_NORMALIZE_RE, "").trim();
+  const hira = s
+    .replace(KANA_NORMALIZE_RE, "")
+    .trim()
+    .replace(/[\u30a1-\u30f6]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60));
+  let out = "";
+  for (const ch of hira) out += ch === "ー" ? vowelOf(out.slice(-1)) : ch;
+  return out;
 }
 
 /**
@@ -147,12 +170,20 @@ export function matchesReading(typed: string, expectedKana: string): boolean {
     typedKana = romajiToKana(typed); // romaji input
   }
   if (typedKana === expected) return true;
-  // particle pronunciation fallbacks
+  // Particle pronunciation (は≈わ, へ≈え, を≈お), づ≈ず and ぢ≈じ spellings
   const variants = [
+    expected,
     expected.replace(/は/g, "わ"),
     expected.replace(/へ/g, "え"),
     expected.replace(/を/g, "お"),
     expected.replace(/は/g, "わ").replace(/を/g, "お"),
-  ];
-  return variants.includes(typedKana);
+  ].flatMap((e) => [e, e.replace(/づ/g, "ず").replace(/ぢ/g, "じ")]);
+  if (variants.includes(typedKana)) return true;
+  // "kinyoubi" is ambiguous (きにょうび vs きんようび): compare with ん+あ行/や行 spelled out.
+  const spellN = (k: string) =>
+    k
+      .replace(/にゃ/g, "んや").replace(/にゅ/g, "んゆ").replace(/にょ/g, "んよ")
+      .replace(/な/g, "んあ").replace(/に/g, "んい").replace(/ぬ/g, "んう").replace(/ね/g, "んえ").replace(/の/g, "んお");
+  const typedSpelled = spellN(typedKana);
+  return variants.some((v) => spellN(v) === typedSpelled);
 }

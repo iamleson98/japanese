@@ -66,6 +66,30 @@ const matchCases: [string, string, boolean][] = [
   ["e", "え", true],
   ["kouen", "こうえん", true],
   ["miti", "みち", true], // ti spelling
+  // 2-letter digraphs in the middle of a word (regression: the j/f used to be dropped)
+  ["kijun", "きじゅん", true],
+  ["joukyou", "じょうきょう", true],
+  ["shijou", "しじょう", true],
+  ["fairu", "ファイル", true],
+  ["purojekuto", "プロジェクト", true],
+  ["jikan", "じかん", true],
+  ["kinyuu", "きんゆう", true],
+  // katakana words and the long-vowel mark ー
+  ["koohii", "コーヒー", true],
+  ["terebi", "テレビ", true],
+  ["テレビ", "テレビ", true],
+  ["てれび", "テレビ", true],
+  ["geemu", "ゲーム", true],
+  ["nyuusu", "ニュース", true],
+  ["taxi", "タクシー", false],
+  ["kinyoubi", "きんようび", true], // n + y ambiguity
+  ["ichibanii", "いちばんいい", true],
+  ["kin'youbi", "きんようび", true],
+  ["shutchou", "しゅっちょう", true],
+  ["tsuzuku", "つづく", true], // づ≈ず
+  ["sofutowea", "ソフトウェア", true],
+  ["kinyuubi", "きんようび", false],
+  ["takushii", "タクシー", true],
 ];
 for (const [typed, expected, want] of matchCases) {
   const got = matchesReading(typed, expected);
