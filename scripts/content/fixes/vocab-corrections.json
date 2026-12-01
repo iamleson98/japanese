@@ -1,0 +1,40 @@
+{
+  "_note": "Verified corrections found in the beginner-readiness audit. match = current wrong value; set = corrected value. Applied by scripts/apply-content-fixes.ts.",
+  "romaji": [
+    { "word": "恍惚", "reading": "こうこつ", "from": "kookotsu", "to": "koukotsu" },
+    { "word": "満ちる", "reading": "みちる", "from": "machiru", "to": "michiru" },
+    { "word": "ましてや", "reading": "ましてや", "from": "mateya", "to": "mashiteya" },
+    { "word": "さもないと", "reading": "さもないと", "from": "samonaikara", "to": "samonaito" },
+    { "word": "さらさら", "reading": "さらさら", "from": "saragara", "to": "sarasara" },
+    { "word": "応募", "reading": "おうぼ", "from": "oubou", "to": "oubo" },
+    { "word": "青天の霹靂", "reading": "せいてんのへきれき", "from": "senten no hekireki", "to": "seiten no hekireki" },
+    { "word": "虫刺され", "reading": "むしさされ", "from": "mushisare", "to": "mushisasare" },
+    { "word": "容疑者", "reading": "ようぎしゃ", "from": "yogisha", "to": "yougisha" },
+    { "word": "緊張する", "reading": "きんちょうする", "from": "kintchou suru", "to": "kinchou suru" },
+    { "word": "行儀", "reading": "ぎょうぎ", "from": "yougi", "to": "gyougi" },
+    { "word": "遠く", "reading": "とおく", "from": "touku", "to": "tooku" },
+    { "word": "毎月", "reading": "まいつき", "from": "maittsuki", "to": "maitsuki" },
+    { "word": "壊れる", "reading": "こわれる", "from": "kowereru", "to": "kowareru" },
+    { "word": "チョーク", "reading": "チョーク", "from": "chouku", "to": "chooku" },
+    { "word": "安売り", "reading": "やすうり", "from": "yasauri", "to": "yasuuri" },
+    { "word": "片付ける", "reading": "かたづける", "from": "katadzukeru", "to": "katazukeru" },
+    { "word": "片付く", "reading": "かたづく", "from": "katadzuku", "to": "katazuku" },
+    { "word": "心強い", "reading": "こころづよい", "from": "kokorodzuyoi", "to": "kokorozuyoi" },
+    { "word": "安静", "reading": "あんせい", "from": "anzei", "to": "ansei" }
+  ],
+  "reading": [
+    { "word": "支持率", "from": "しじりょく", "to": "しじりつ" },
+    { "word": "猫に小判", "from": "ねこにかばん", "to": "ねこにこばん" },
+    { "word": "安静", "from": "あんぜい", "to": "あんせい" }
+  ],
+  "viMeaning": [
+    { "word": "お帰りなさい", "reading": "おかえりなさい", "from": "Về rồi à, welcome back", "to": "Chào mừng bạn về nhà" }
+  ],
+  "grammarText": [
+    { "title": "から (kara) — from / because", "field": "commonMistake", "from": "部屋が静だから, NOT ✗静から", "to": "部屋が静かだから, NOT ✗静から" }
+  ],
+  "fakeWords": [
+    { "word": "おはようメール", "reason": "not a real Japanese word (invented 'good-morning message')" },
+    { "word": "こんにちはメール", "reason": "not a real Japanese word (invented 'hello message')" }
+  ]
+}

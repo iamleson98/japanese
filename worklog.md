@@ -228,3 +228,22 @@ Stage Summary:
 - The app now has a learning SYSTEM, not just features: one-button daily session orchestrating everything in the research-backed order.
 - Real-world practice pillars implemented: sentence mining, shadowing, frequency-first acquisition, production recall, morning/evening rhythm guidance, sustainable pacing.
 - All progress data on the user's real Neon DB; new tables additive (no data loss).
+
+---
+Task ID: J5 (beginner-readiness review)
+Agent: Claude (Sonnet 5.5), started from another session
+Task: Make the app work for a total beginner who studies daily (kana -> N5 -> N4). Branch: beginner-readiness (not pushed).
+
+Work Log:
+- Ran everything locally on a throwaway Postgres (never Neon): tsc (app code clean), eslint clean, next build OK, test-fsrs + test-romaji, all 18 content validators pass.
+- Loaded the live site's public read-only GET APIs into the local DB to test the real corpus (Vietnamese, passages, N2/N1).
+- Found and fixed:
+  * Smart Study ignored kana: day 1 gave 10 kana-only words and a random grammar point (〜んです). Now: hiragana first (8/day) until the 46 basic hiragana are started, then 5 kana/day + vocab; grammar and passages follow lesson order; passages unlock after 30 words; quiz only uses things already met.
+  * Typing drill: romaji->kana dropped j/f in mid-word (kijun -> きうん), katakana words could never be answered, ー was ignored, n+y and づ/ず spellings failed. 72 tests now.
+  * Quiz: kanji "kun'yomi?" had "—" as the right answer for on'yomi-only kanji; quizzes now use started cards; kana quiz starts with basic hiragana.
+  * Kana flashcard deck mixed katakana in after 2 hiragana; now hiragana -> voiced/yoon -> katakana.
+  * Flashcards "Reset all progress" had no confirmation (also wipes streak/XP).
+  * No-Japanese-voice case now shows a one-time explanation instead of silence.
+  * Lessons page got a "start here" card; lesson vocab shows romaji + Vietnamese.
+- Content (scripts/apply-content-fixes.ts, dry-run default): 19 wrong romaji, 3 wrong readings, 443 N5 Vietnamese meanings + 21 N5 Han-Viet added, 46 missing katakana (voiced/yoon), 2 invented words flagged (opt-in --remove-fake).
+- Still weak (see report): 1,467 N4/N3 words and 357 N4/N3 kanji lack Vietnamese; pitch accent empty for all 3,170 words; level labels inflated (N5 has ~1,076 words incl. N3/N2 words); core verbs arrive late in vocab order; only 19 passages (7 at N5); no same-day learning steps (a first "Good" = 3 days).

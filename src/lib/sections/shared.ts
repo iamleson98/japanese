@@ -1,3 +1,5 @@
+import { toast } from "sonner";
+
 export type Level = "N5" | "N4" | "N3" | "N2" | "N1" | "all";
 
 export const LEVELS: Level[] = ["N5", "N4", "N3", "N2", "N1"];
@@ -91,9 +93,25 @@ function getJapaneseVoice(): SpeechSynthesisVoice | null {
   return _jpVoice;
 }
 
+// Tell the learner once (per page load) when audio cannot work, instead of failing silently.
+let _speechWarned = false;
+function warnSpeechOnce(message: string) {
+  if (_speechWarned) return;
+  _speechWarned = true;
+  try {
+    toast.warning(message, { duration: 12000 });
+  } catch {
+    // no-op
+  }
+}
+
 export function speakJapanese(text: string, rate = 0.9) {
   try {
-    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+    if (typeof window === "undefined") return;
+    if (!("speechSynthesis" in window)) {
+      warnSpeechOnce("This browser can't play speech. Try Chrome, Edge or Safari to hear Japanese audio.");
+      return;
+    }
     const synth = window.speechSynthesis;
     synth.cancel();
     const u = new SpeechSynthesisUtterance(text);
@@ -101,6 +119,13 @@ export function speakJapanese(text: string, rate = 0.9) {
     u.rate = rate;
     const jp = getJapaneseVoice();
     if (jp) u.voice = jp;
+    else if (synth.getVoices().length > 0 || performance.now() > 4000) {
+      // No Japanese voice (voices are loaded, or none showed up after a few seconds):
+      // audio would sound wrong or stay silent.
+      warnSpeechOnce(
+        "No Japanese voice found on this device, so audio may be silent or sound wrong. Install one: Windows/Android: Settings → Language → Japanese → Speech. iPhone/Mac: Settings → Accessibility → Spoken Content → Voices → Japanese.",
+      );
+    }
     synth.speak(u);
   } catch {
     // no-op

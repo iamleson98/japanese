@@ -47,6 +47,8 @@ type Plan = {
   dateKey: string;
   level: string;
   newPerDay: number;
+  kanaPhase?: boolean;
+  kanaProgress?: { started: number; total: number };
   today: { completed: boolean; session: any };
   readiness: { level: string; learned: number; total: number; pct: number }[];
   plan: {
@@ -54,8 +56,10 @@ type Plan = {
     newCards: {
       count: number;
       level: string;
+      kanaCount?: number;
       items: {
         id: string;
+        itemType?: "vocabulary" | "kana";
         word: string;
         reading: string;
         meaning: string;
@@ -338,9 +342,16 @@ function OverviewPhase({
 
   const blocks = [
     { icon: Brain, label: "Warm-up reviews", meta: `${Math.min(plan.plan.reviews.total, 40)} due card${plan.plan.reviews.total === 1 ? "" : "s"}`, active: plan.plan.reviews.total > 0 },
-    { icon: Layers3, label: "New words", meta: `${plan.plan.newCards.count} new · ${plan.plan.newCards.level}`, active: plan.plan.newCards.count > 0 },
-    { icon: Languages, label: "Grammar spotlight", meta: plan.plan.grammar ? plan.plan.grammar.title : "—", active: Boolean(plan.plan.grammar) },
-    { icon: Headphones, label: plan.plan.passage?.type === "reading" ? "Reading dojo" : "Listening dojo", meta: plan.plan.passage ? plan.plan.passage.title : "—", active: Boolean(plan.plan.passage) },
+    {
+      icon: Layers3,
+      label: plan.kanaPhase ? "New kana" : "New words",
+      meta: plan.kanaPhase
+        ? `${plan.plan.newCards.count} new hiragana`
+        : `${plan.plan.newCards.count} new · ${plan.plan.newCards.level}${plan.plan.newCards.kanaCount ? ` (+${plan.plan.newCards.kanaCount} kana)` : ""}`,
+      active: plan.plan.newCards.count > 0,
+    },
+    { icon: Languages, label: "Grammar spotlight", meta: plan.plan.grammar ? plan.plan.grammar.title : plan.kanaPhase ? "unlocks after hiragana" : "—", active: Boolean(plan.plan.grammar) },
+    { icon: Headphones, label: plan.plan.passage?.type === "reading" ? "Reading dojo" : "Listening dojo", meta: plan.plan.passage ? plan.plan.passage.title : plan.kanaPhase ? "unlocks after hiragana" : "unlocks after ~30 words", active: Boolean(plan.plan.passage) },
     { icon: ListChecks, label: "Quick quiz", meta: `${plan.plan.quiz.questions.length} mixed questions`, active: plan.plan.quiz.questions.length > 0 },
   ];
 
@@ -377,12 +388,14 @@ function OverviewPhase({
           </div>
 
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
-            {completed ? "Extra practice — round two?" : "Ready for today's session?"}
+            {completed ? "Extra practice — round two?" : plan.kanaPhase ? "Step 1: learn hiragana" : "Ready for today's session?"}
           </h2>
           <p className="mt-2 text-muted-foreground max-w-xl">
             {completed
               ? "You already finished today's guided session — nice work. A second pass deepens encoding, or explore any section freely."
-              : "Zero decisions needed. The session below is built from your due cards, the frequency-ordered queue, and today's grammar and dojo picks."}
+              : plan.kanaPhase
+                ? `Japanese starts with hiragana. Each day you learn a few new letters and review the old ones. Grammar and words unlock when you know all ${plan.kanaProgress?.total ?? 46} basic hiragana (you have started ${plan.kanaProgress?.started ?? 0}).`
+                : "Zero decisions needed. The session below is built from your due cards, the frequency-ordered queue, and today's grammar and dojo picks."}
           </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -929,6 +942,7 @@ function NewCardsPhase({
   const [busy, setBusy] = React.useState(false);
 
   const current = items[idx];
+  const isKana = current?.itemType === "kana";
   const finished = idx >= items.length;
   const onDoneRef = React.useRef(onDone);
   React.useEffect(() => {
@@ -961,7 +975,7 @@ function NewCardsPhase({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           action: "review",
-          itemType: "vocabulary",
+          itemType: current.itemType ?? "vocabulary",
           itemId: current.id,
           quality: q,
           retention: desiredRetention,
@@ -986,7 +1000,7 @@ function NewCardsPhase({
   return (
     <BlockShell
       icon={Layers3}
-      title="New words"
+      title={items.some((i) => i.itemType === "kana") ? "New cards" : "New words"}
       jp="新しい単語"
       step={2}
       of={5}
@@ -997,16 +1011,31 @@ function NewCardsPhase({
       <div className="max-w-2xl mx-auto">
         <div className="rounded-2xl border border-border bg-card shadow-sm p-6 sm:p-8 text-center min-h-[280px] flex flex-col items-center justify-center">
           <span className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
-            New word · {current.level}
+            {isKana ? "New kana" : `New word · ${current.level}`}
           </span>
           <div className="font-jp text-5xl font-semibold mt-3">{current.word}</div>
+          {/* First meeting: show the reading up front so a beginner is never stuck on kanji */}
+          {!revealed && !isKana && (
+            <div className="mt-2 font-jp text-lg text-muted-foreground">
+              {current.reading}
+              {romajiMode !== "never" && current.romaji && (
+                <span className="ml-2 text-xs italic text-muted-foreground/70">{current.romaji}</span>
+              )}
+            </div>
+          )}
           {revealed ? (
             <div className="mt-4 space-y-1">
-              <div className="font-jp text-lg text-muted-foreground">{current.reading}</div>
-              {(romajiMode !== "never" && current.romaji) && (
-                <div className="text-xs text-muted-foreground/70 italic">{current.romaji}</div>
+              {isKana ? (
+                <div className="text-4xl font-semibold tracking-widest uppercase">{current.romaji}</div>
+              ) : (
+                <>
+                  <div className="font-jp text-lg text-muted-foreground">{current.reading}</div>
+                  {(romajiMode !== "never" && current.romaji) && (
+                    <div className="text-xs text-muted-foreground/70 italic">{current.romaji}</div>
+                  )}
+                </>
               )}
-              <div className="text-xl font-semibold">{current.meaning}</div>
+              {!isKana && <div className="text-xl font-semibold">{current.meaning}</div>}
               {showVi && current.viMeaning && (
                 <div className="text-sm text-muted-foreground">{current.viMeaning}</div>
               )}
@@ -1027,7 +1056,9 @@ function NewCardsPhase({
             </div>
           ) : (
             <p className="mt-6 text-sm text-muted-foreground">
-              First meeting — read it, try to sound it out, then reveal.
+              {isKana
+                ? "Listen, look at the shape, say the sound out loud, then reveal."
+                : "First meeting — listen, say it out loud, then reveal the meaning."}
             </p>
           )}
         </div>
@@ -1051,7 +1082,9 @@ function NewCardsPhase({
           </div>
         )}
         <p className="mt-3 text-center text-xs text-muted-foreground">
-          {items.length} new words, ordered by frequency — the most useful words first.
+          {items.some((i) => i.itemType === "kana")
+            ? `${items.length} new cards — kana first, then the most useful words.`
+            : `${items.length} new words, ordered by frequency — the most useful words first.`}
         </p>
       </div>
     </BlockShell>
@@ -1449,6 +1482,7 @@ function QuizPhase({
     "vocab-meaning": "Vocabulary · meaning",
     "vocab-reading": "Vocabulary · reading",
     "kanji-meaning": "Kanji · meaning",
+    "kana-romaji": "Kana · sound",
     grammar: "Grammar",
   };
 

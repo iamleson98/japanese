@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { db, schema } from "@/db";
 import { eq, and } from "drizzle-orm";
 import { v4 as uuid } from "uuid";
+import { sortKanaForTeaching } from "@/lib/kana-order";
 import {
   schedule,
   qualityToGrade,
@@ -123,7 +124,7 @@ async function fetchAllItems(type: string, level: string | null) {
   }
   if (type === "kana") {
     const rows = await db.select().from(schema.kana);
-    return rows.sort((a, b) => a.order - b.order);
+    return sortKanaForTeaching(rows);
   }
   if (type === "kanji") {
     const rows = await db.select().from(schema.kanji);

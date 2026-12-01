@@ -9,7 +9,7 @@ A research-driven Japanese learning web app covering **JLPT N5 → N1**, built w
 | **Home** | Daily goal ring, XP & level, FSRS memory predictions, 7-day review forecast, activity chart, N5→N1 learning path |
 | **Lessons** コース | 25-lesson Minna-no-Nihongo-style curriculum (Grammar → Vocab → Kanji → Examples → Practice → Review) |
 | **Kana** 仮名 | Full hiragana + katakana charts with audio and quiz |
-| **Vocabulary** 単語 | 3,170 words (N5:1,076 · N4:998 · N3:918 · N2:158 · N1:20) with furigana, romaji, pitch accent, examples, Vietnamese meanings |
+| **Vocabulary** 単語 | 3,170 words (N5:1,076 · N4:998 · N3:918 · N2:158 · N1:20) with furigana, romaji, examples, Vietnamese meanings (pitch accent column exists but is not filled yet) |
 | **Grammar** 文法 | 134 points with rules, verb-group conjugation tables, usage notes, common mistakes, 3 tiered examples, interactive exercises |
 | **Kanji** 漢字 | 646 characters with on/kun readings, Hán-Việt, mnemonics, radicals, example words — chunked into sets of 10 |
 | **Conjugation** 活用 | 27 verb/adjective paradigms across all verb groups |
@@ -46,7 +46,24 @@ bun scripts/merge-neon.ts      # (optional) merge the full content corpus
 bun run dev
 ```
 
+### Local development without touching Neon
+
+Use any throwaway Postgres (UTF-8 database!) and set `DATABASE_URL` for that shell only:
+
+```bash
+export DATABASE_URL=postgresql://user:pass@localhost:5432/nihongo
+bunx drizzle-kit push --force
+bun scripts/seed.ts          # repo corpus only: no Vietnamese, no passages, no N2/N1
+bun scripts/apply-content-fixes.ts --apply   # adds N5 Vietnamese, romaji fixes, missing katakana
+bun run dev
+```
+
+Note: `seed.ts` and `merge-neon.ts` both **delete and re-create kana rows** (new ids), which orphans kana flashcard progress. Do not re-run them on a database that has real progress. Use `scripts/apply-content-fixes.ts` (additive, dry-run by default) instead, and `scripts/export-content.ts` to back up content before any risky change.
+
 Utility scripts:
+
+- `scripts/apply-content-fixes.ts` — dry-run-by-default, idempotent content corrections (see `scripts/content/fixes/`)
+- `scripts/export-content.ts` — read-only JSON backup of all content tables
 
 - `scripts/merge-neon.ts` — merges the repo content corpus into the live DB (keeps existing rows, fills NULLs, adds missing)
 - `scripts/test-fsrs.ts` / `scripts/test-romaji.ts` — offline unit tests for the FSRS engine and romaji converter

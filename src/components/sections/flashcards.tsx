@@ -178,6 +178,7 @@ export function FlashcardsSection() {
         void startSession(type, level);
       }}
       onResetProgress={async () => {
+        if (!window.confirm("Erase ALL flashcard progress, your streak and your XP? This cannot be undone.")) return;
         try {
           await fetch("/api/flashcards", {
             method: "POST",
@@ -214,6 +215,10 @@ function SetupScreen({
         jp="復習"
         description="Pick a deck and level, then review due cards and a few new ones. Mark how well you knew each card — the system schedules the next review automatically."
       />
+
+      <p className="mb-4 rounded-lg border border-primary/20 bg-primary/5 px-3 py-2 text-sm text-muted-foreground">
+        New to Japanese? Pick <strong>Kana</strong> first, or just use the daily <strong>Study</strong> session — it introduces cards in the right order.
+      </p>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5 mb-6">
         {(Object.keys(TYPE_META) as CardType[]).map((t) => {
